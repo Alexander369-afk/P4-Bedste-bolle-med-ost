@@ -1,19 +1,88 @@
-.hero{
-    background-color: #FAA50F;
-    padding: 7rem;
+body{
+    background-color: #ffebd7;
+    color: #845024;
+
+
+}
+header{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    padding: 2.8rem;
+    margin-left: -1rem;
+    margin-right: -1rem;
+    margin-top: -1rem;
+
+
+}
+nav{
+    padding: 2.5rem;
+    border-color: #845024;
+    border-style: solid;
+    border-radius: 5rem;
+
+
+}
+.nav button{
+    background-color: #ffebd7;
+    color: #FAA50F;
+    font-size: 2rem;
+    border-style: none;
+    font-family: cursive;
+    border-color: #845024;
+
+}
+.nav1 {
+margin-right: 1.4rem;
+
+}
+.nav2 {
+    margin-right: 1.4rem;
+
 }
 
+.nav3 {
+
+}
+
+main{
+    text-align: center;
+    font-family: cursive;
+}
+main h1{
+    font-size: 2rem;
+}
+main p{
+    font-weight: bold;
+    color: #85460f;
+    padding: 1rem;
+    font-size: 1.20rem;
+    background-color: #ffa828;
+    width: 70rem;
+    border-style: solid ;
+    border-color: #845024 ;
+    height: 10rem;
+    border-radius: 2rem;
+    margin: 2rem auto;
+}
+.hero{
+margin-bottom: 5rem;
+}
+hr{
+    background-color: #845024;
+    height: 0.1rem;
+}
 .introduktion{
-    background-color:#F7E9D0;
-    padding: 7rem;
+background-color: #ffdeba;
+    margin-top: -1.35rem;
 }
 
 .kort{
-    background-color:#85562E;
-    padding: 7rem;
+    background-color: #ffebd7;
+    margin-top: -01rem;
 }
 
 .information{
-    background-color: #FAA50F;
-    padding: 7rem;
+    background-color: #ffdeba;
+    margin-top: -01rem;
 }
