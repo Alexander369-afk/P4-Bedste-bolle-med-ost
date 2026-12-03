@@ -1,0 +1,36 @@
+const byer = ['Nørrebro', 'Østerbro', 'Indre by', 'Frederiksberg', 'Amager', 'Vesterbro', 'Aarhus', 'Nordvest'];
+const antalByer = [22, 17, 14, 8, 8, 7, 7, 5];
+const gennemsnitBmo = [4.5, 4.4, 4.1, 4.3, 4.8, 4.6, 4.9, 5.0];
+const bedsteBmo = [5.5, 5.8, 5.6, 5.3, 5.4, 5.4, 5.8, 5.5]
+
+const bmoGns = document.getElementById("bmoScore");
+
+new Chart(bmoGns, {
+    type: 'bar',
+    data: {
+        labels: byer,
+        datasets: [
+            {label: 'Gennemsnit rating', data: gennemsnitBmo, backgroundColor: '#FAA50F'},
+            {label: 'Bedste sted', data: bedsteBmo, backgroundColor: '#845024'},
+        ]
+    },
+    options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+            x: {min: 0, max: 6}
+        },
+        plugins: {
+            legend: {position: 'bottom'},
+            tooltip: {
+                callbacks: {
+                    label: c => [` ${c.dataset.label}: ${c.formattedValue}`,
+                        ` ${antalByer[c.dataIndex]} anmeldelser i ${byer[c.dataIndex]}`
+                    ]
+                }
+            }
+        }
+    }
+});
+
