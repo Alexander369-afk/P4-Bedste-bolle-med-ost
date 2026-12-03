@@ -4,6 +4,7 @@ const gennemsnitBmo = [4.5, 4.4, 4.1, 4.3, 4.8, 4.6, 4.9, 5.0];
 const bedsteBmo = [5.5, 5.8, 5.6, 5.3, 5.4, 5.4, 5.8, 5.5]
 
 const bmoGns = document.getElementById("bmoScore");
+bmoGns.style.width = `${window.innerWidth}px`;
 
 new Chart(bmoGns, {
     type: 'bar',
