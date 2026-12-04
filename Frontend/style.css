@@ -24,21 +24,22 @@ nav{
 
 
 }
-.nav button{
+
+.nav a, button {
     background-color: #ffeede;
     color: #FAA50F;
     font-size: 2rem;
     border-style: none;
     font-family: cursive;
     border-color: #845024;
+    text-decoration: none;
+}
 
-    .nav button:hover{
-        background-color:#FAA50F;
-        box-shadow: 2px 11px 1.2px #a96c02;
-        transform: translate(0px, -5px);
+.nav button:hover{
+    color: #845024;
+    transform: translate(0px, -5px);
     }
 
-}
 .nav1 {
     margin-right: 1.4rem;
 
