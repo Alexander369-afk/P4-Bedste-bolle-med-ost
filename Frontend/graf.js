@@ -35,3 +35,38 @@ new Chart(bmoGns, {
     }
 });
 
+const gennemsnitKit = [4.4, 4.4, 4.1, 4.4, 4.8, 4.6, 4.7, 4.8];
+const bedsteKit = [5.5, 5.7, 5.2, 5.1, 5.6, 5.3, 5.3, 4.6, 4.7, 4.8];
+
+const kitGns = document.getElementById('kitScore');
+kitGns.style.width = `${window.innerWidth}px`;
+
+new Chart (kitGns, {
+    type: 'bar',
+    data: {
+        labels: byer,
+        datasets: [
+            {label: 'Gennemsnit rating', data: gennemsnitKit, backgroundColor: '#FAA50F'},
+            {label: 'Bedste sted', data: bedsteKit, backgroundColor: '#845024'},
+        ]
+    },
+    options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+            x: {min: 0, max: 6}
+        },
+        plugins: {
+            legend: {position: 'bottom'},
+            tooltip: {
+                callbacks: {
+                    label: c => [` ${c.dataset.label}: ${c.formattedValue}`,
+                        ` ${antalByer[c.dataIndex]} anmeldelser i ${byer[c.dataIndex]}`
+                    ]
+                }
+            }
+        }
+    }
+});
+
