@@ -6,49 +6,74 @@
     <title>Title</title>
 </head>
 <body>
-    <header>
-        <div class="nav">
-            <nav>
-           <a href="forside.html">
-               <button class="nav1">Forside</button>
-           </a>
-                <a href="grafer.html">
-                    <button class="nav2">Grafer</button>
-                </a>
-                <a href="community.html">
-           <button class="nav3">Community</button>
-                </a>
-               </nav>
+<header>
+    <div class="nav">
+        <nav>
+            <a href="forside.html">
+                <button class="nav1">Forside</button>
+            </a>
+            <a href="grafer.html">
+                <button class="nav2">Grafer</button>
+            </a>
+            <a href="community.html">
+                <button class="nav3">Community</button>
+            </a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <h1>BMO</h1>
+    </section>
+    <br>
+    <section class="introduktion">
+
+        <h1>Introduktion</h1>
+        <hr>
+        <div class="boks">
+            <h3>Velkommen til vores hjemmeside, Bolle Med Ost!
+            </h3>
+            <p>Her får du de bedste anbefalinger og bedømmelser af de bedste BMO’er.
+                Vores bedømmelser kommer både fra professionelle BMO-madanmeldere og fra vores community – nemlig jer!
+                Vi har lavet hjemmesiden, så DU kan finde den bedste BMO!</p>
         </div>
-    </header>
+    </section>
 
-    <main>
-        <section class="hero">
-            <h1>BMO</h1>
-        </section>
-<br>
-        <section class="introduktion">
-            <hr>
-            <h1>Introduktion</h1>
-            <p>Velkommen til introduktionen</p>
-            <hr>
-        </section>
+    <section class="information">
 
-        <section class="kort">
-            <hr>
-            <h1>Kort</h1>
-            <p>Her kan du se et kort</p>
-            <hr>
-        </section>
+        <h1>Information</h1>
+        <hr>
+        <div class="boks">
+            <h3>Hvad består en god BMO af?
+            </h3>
+            <p>En BMO er langt fra bare en tilfældig bolle med smør og ost.
+                Bolletypen sætter hele fundamentet, og hverken smørret eller osten kan overlades til tilfældighederne – begge dele skal være af god kvalitet.
+                Alle tre elementer spiller en afgørende rolle i jagten på den perfekte BMO.
+                I sidste ende handler det dog også om personlig smag: Foretrækker du en mild eller lagret ost?
+                En luftig hvedebolle eller en grovbolle med bid i?</p>
+        </div>
+    </section>
 
-        <section class="information">
-           <hr>
-            <h1>Information</h1>
-            <p>Her kommer der nogle informationer</p>
-            <hr>
-        </section>
+    <section class="kort">
+        <h1>Kort</h1>
+        <hr>
+        <div class="boks">
+            <h3>Her kan du se et Radar chart</h3>
+            <p></p>
+        </div>
+    </section>
 
-    </main>
 
+
+</main>
+
+<div class="bmo-score">
+    <canvas id="bmoScore"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="chart.js"></script>
 </body>
 </html>
