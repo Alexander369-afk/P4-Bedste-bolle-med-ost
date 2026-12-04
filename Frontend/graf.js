@@ -13,6 +13,7 @@ new Chart(bmoGns, {
         datasets: [
             {label: 'Gennemsnit rating', data: gennemsnitBmo, backgroundColor: '#FAA50F'},
             {label: 'Bedste sted', data: bedsteBmo, backgroundColor: '#845024'},
+            //Mangler at finde navnet af bageriet "bedste sted".
         ]
     },
     options: {
@@ -20,7 +21,7 @@ new Chart(bmoGns, {
         responsive: true,
         maintainAspectRatio: false,
         scales: {
-            x: {min: 0, max: 6}
+            x: {min: 1, max: 6}
         },
         plugins: {
             legend: {position: 'bottom'},
@@ -55,7 +56,7 @@ new Chart (kitGns, {
         responsive: true,
         maintainAspectRatio: false,
         scales: {
-            x: {min: 0, max: 6}
+            x: {min: 1, max: 6}
         },
         plugins: {
             legend: {position: 'bottom'},
