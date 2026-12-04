@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="da">
 <head>
     <meta charset="UTF-8">
     <title>Title</title>
@@ -23,25 +23,45 @@
     </div>
 </header>
 
-<main>
-    <h1>BMO-score</h1>
+    <hr>
+    <section class="anmeldelser">
+        <h1>Bollebasen</h1>
+        <p>Her kan du finde gennemsnit af BMO score og Kit score i forskellige
+        byer der er i Denmark.</p>
+        <h2>om BMO-score og Kit-score tallene:</h2>
+        <p>BMO score (bolle, smør og ost): tallet viser en rating udfra bollen, ost og smør</p>
+        <p>Kit score (hele oplevelsen): tallet viser en rating udfra bollen, ost og smør, men også når
+        sødt og kaffe er med</p>
+    </section>
+    <hr>
 
-    <p>Hver kategori bedømmes fra 1 til 6</p>
+    <section class="anmeldelser">
 
-    <div class="bmoGns">
-        <canvas id="bmoScore"></canvas>
-    </div>
 
-    <h1>Kit-score</h1>
+        <h1>BMO-score</h1>
 
-    <div class="kitGns">
-        <canvas id="kitScore"></canvas>
-    </div>
+        <p>Hver kategori bedømmes fra 1 til 6. Grafen viser gennemsnit BMO-score af byer der har mindst 3 anmeldelser og bageriet, som har
+            den bedste rating i den by.</p>
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <div class="bmoGns">
+            <canvas id="bmoScore"></canvas>
+        </div>
 
-    <script src="graf.js"></script>
+        <hr>
 
-</main>
+        <h1>Kit-score</h1>
+        <p>Grafen viser gennemsnit kit-score af byer der har mindst 3 anmeldelser og bageriet, som har
+            den bedste rating i den by.</p>
+
+        <div class="kitGns">
+            <canvas id="kitScore"></canvas>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+        <script src="graf.js"></script>
+
+</section>
+
 </body>
 </html>
