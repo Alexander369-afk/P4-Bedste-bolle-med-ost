@@ -58,6 +58,10 @@ main h1{
     text-transform: capitalize;
 
 }
+p{
+    text-align: left;
+
+}
 
 .hero{
     margin-bottom: 5rem;
