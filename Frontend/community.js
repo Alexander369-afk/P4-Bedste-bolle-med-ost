@@ -1,7 +1,11 @@
+//Knap til at slå bruger reviews fra (DOM)
+const brugerreViewsKnap  = document.querySelector("button");
+brugerreViewsKnap.addEventListener('click', function() {
 
-
-
-const brugerreViewsKnap  = document.querySelectorAll("button");
-console.log(button);
-brugerreViewsKnap.addEventListener('click', function(){
-    alert('Thanks for visiting Bikes for Refugees!')
+    if (brugerreViewsKnap.textContent === "Vis bruger reviews") {
+        brugerreViewsKnap.textContent = "vis professionelle reviews";
+    }
+    else {
+        brugerreViewsKnap.textContent("Vis bruger reviews")
+    }
+});
