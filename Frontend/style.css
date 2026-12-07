@@ -79,7 +79,7 @@ hr{
     color: #85460f;
     padding: 1rem;
     font-size: 1.20rem;
-    background-color: #ffa828;
+    background-color: #ffab3d;
     width: 80%;
     border-style: groove;
     border-color: #845024;
@@ -91,36 +91,35 @@ hr{
 }
 .introduktion{
     background-color: #ffeede;
-    margin-top: -1.35rem;
     padding: 3rem;
     border-style: solid;
     border-color: #845024;
-    margin-right: 10%;
-    margin-left: 10%;
+    margin-top: 5rem;
+    margin-bottom: 5rem;
+    margin-right: 15%;
+    margin-left: 15%;
 }
 
 .information{
     background-color: #ffeede;
-    margin-top: 4rem;
     padding: 3rem;
     border-style: solid;
     border-color: #845024;
-    margin-right: 10%;
-    margin-left: 10%;
+    margin-top: 5rem;
+    margin-bottom: 5rem;
+    margin-right: 15%;
+    margin-left: 15%;
 
 }
 .kort{
     background-color: #ffeede;
-    margin-top: 4rem;
     padding: 3rem;
     border-style: solid;
     border-color: #845024;
-    margin-right: 10%;
-    margin-left: 10%;
-}
-
-@media screen and (max-width: 767px) {
-
+    margin-top: 5rem;
+    margin-bottom: 5rem;
+    margin-right: 15%;
+    margin-left: 15%;
 }
 
 
@@ -132,28 +131,83 @@ body hr {
 }
 
 .anmeldelser {
-    max-width: 700px;
-    margin: 0 auto;
-    background: #FFF8F0;
-    border-radius: 0.5rem;
-    padding: 2rem;
+    background-color: #ffeede;
+    padding: 3rem;
+    border-style: solid;
+    border-color: #845024;
+    margin-top: 5rem;
+    margin-bottom: 5rem;
+    margin-right: 15%;
+    margin-left: 15%;
 }
-
-.beregning {
-    max-width: 700px;
-    margin: 0 auto;
-    background: #FFF8F0;
-    border-radius: 0.5rem;
-    padding: 2rem;
-    margin-top: 20px;
+.anmeldelser p{
+    font-weight: bold;
+    color: #85460f;
+    padding: 1rem;
+    font-size: 1.20rem;
+    background-color: #ffab3d;
+    width: 80%;
+    border-style: groove;
+    border-color: #845024;
+    height: 8.5rem;
+    border-radius: 3rem;
+    margin: 2rem auto;
+    box-shadow: 0 1.6rem 0.8rem rgba(0, 0, 0, 0.08);
 }
 
 .faktaContainer {
-    max-width: 700px;
-    margin: 0.2rem auto;
-    display: grid;
-    gap: 0.8rem;
+    background-color: #ffeede;
+    padding: 3rem;
+    border-style: solid;
+    border-color: #845024;
+    margin-top: 5rem;
+    margin-bottom: 5rem;
+    margin-right: 15%;
+    margin-left: 15%;
+
 }
+
+.faktaContainer p{
+    font-weight: bold;
+    color: #85460f;
+    padding: 1rem;
+    font-size: 1.20rem;
+    background-color: #ffab3d;
+    width: 80%;
+    border-style: groove;
+    border-color: #845024;
+    height: 7rem;
+    border-radius: 3rem;
+    margin: 2rem auto;
+    box-shadow: 0 1.6rem 0.8rem rgba(0, 0, 0, 0.08);
+}
+
+.beregning {
+    background-color: #ffeede;
+    padding: 3rem;
+    border-style: solid;
+    border-color: #845024;
+    margin-top: 5rem;
+    margin-bottom: 5rem;
+    margin-right: 15%;
+    margin-left: 15%;
+}
+
+.beregning p{
+    font-weight: bold;
+    color: #85460f;
+    padding: 1rem;
+    font-size: 1.20rem;
+    background-color: #ffab3d;
+    width: 80%;
+    border-style: groove;
+    border-color: #845024;
+    height: 7em;
+    border-radius: 3rem;
+    margin: 2rem auto;
+    box-shadow: 0 1.6rem 0.8rem rgba(0, 0, 0, 0.08);
+}
+
 
 .bmoTal {
     border-radius: 1.3rem;
@@ -162,8 +216,8 @@ body hr {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    background: #FAA50F;
-    color: #FFF8F0;
+    background: #ffab3d;
+    color: #ffeede;
 
 }
 
@@ -174,7 +228,7 @@ body hr {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    background: #FFF8F0;
+    background: #ffeede;
 }
 
 .tal {
@@ -183,7 +237,7 @@ body hr {
 }
 
 .gnsBMO .tal {
-    color: #FAA50F;
+    color: #ffab3d;
 }
 
 .tal-tekst {
@@ -195,17 +249,42 @@ body hr {
 }
 
 .bmoFormel {
-    background: #FFF4E5;
+    background: #ffeede;
     border-radius: 0.5rem;
     padding: 2rem;
 }
 
 .kitFormel {
-    background: #FFF4E5;
+    background: #ffeede;
     border-radius: 0.5rem;
     padding: 2rem;
 }
 
+.anmeldelser1 {
+    background-color: #ffeede;
+    padding: 3rem;
+    border-style: solid;
+    border-color: #845024;
+    margin-top: 5rem;
+    margin-bottom: 5rem;
+    margin-right: 15%;
+    margin-left: 15%;
+}
+
+.anmeldelser1 p{
+    font-weight: bold;
+    color: #85460f;
+    padding: 1rem;
+    font-size: 1.20rem;
+    background-color: #ffab3d;
+    width: 80%;
+    border-style: groove;
+    border-color: #845024;
+    height: 7rem;
+    border-radius: 3rem;
+    margin: 2rem auto;
+    box-shadow: 0 1.6rem 0.8rem rgba(0, 0, 0, 0.08);
+}
 .bmoGns {
     position: relative;
     width: 100%;
@@ -231,3 +310,9 @@ body hr {
     width: 100%;
     margin: 0.8rem 0 2rem;
 }
+
+
+@media screen and (max-width: 767px) {
+
+}
+
