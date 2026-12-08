@@ -8,35 +8,76 @@
 </head>
 <body>
 
-<header>
-    <div class="nav">
-        <nav>
-            <a href="forside.html">
-                <button class="nav1">Forside</button>
-            </a>
-            <a href="grafer.html">
-                <button class="nav2">Grafer</button>
-            </a>
-            <a href="community.html">
-                <button class="nav3">Community</button>
-            </a>
-        </nav>
-    </div>
-</header>
-
+    <header>
+        <div class="nav">
+            <nav>
+                <a href="forside.html">
+                    <button class="nav1">Forside</button>
+                </a>
+                <a href="grafer.html">
+                    <button class="nav2">Bollebasen</button>
+                </a>
+                <a href="community.html">
+                    <button class="nav3">Community</button>
+                </a>
+            </nav>
+        </div>
+    </header>
+<main>
     <hr>
     <section class="anmeldelser">
         <h1>Bollebasen</h1>
         <p>Her kan du finde gennemsnit af BMO score og Kit score i forskellige
         byer der er i Denmark.</p>
+
         <h2>om BMO-score og Kit-score tallene:</h2>
-        <p>BMO score (bolle, smør og ost): tallet viser en rating udfra bollen, ost og smør</p>
-        <p>Kit score (hele oplevelsen): tallet viser en rating udfra bollen, ost og smør, men også når
+        <p>BMO score (bolle, smør og ost): tallet viser en rating udfra bollen, ost og smør.
+            <br> <br>
+        Kit score (hele oplevelsen): tallet viser en rating udfra bollen, ost og smør, men også når
         sødt og kaffe er med</p>
     </section>
+
     <hr>
 
-    <section class="anmeldelser">
+    <section class="faktaContainer">
+
+        <div class="bmoTal">
+            <h2>Bedømt BMO tal tilsammens</h2>
+            <span class="tal" id="bmoAntal">?</span>
+            <span class="tal-tekst">bedømte BMO'er</span>
+        </div>
+
+        <div class="gnsBmo">
+            <h2>BMO gennemsnit anmedelser</h2>
+            <span class="tal" id="gnsBmoAntal">?</span>
+            <span class="tal-tekst">gennemsnit. BMO-score</span>
+        </div>
+
+    </section>
+
+    <section class="beregning">
+        <h1>Beregninger</h1>
+        <div class="scoreBeregning">
+            <p>Hver kategori bedømmer fra 1 til 6, som afrundes til én decimal.</p>
+
+            <h2>BMO-score (bolle, ost og smør)</h2>
+            <p class="bmoFormel">(3 * Bolle + 2 * Ost + 1 * Smør / 6 - strafpoint</p>
+            <p>Strafpoint = (højeste karakter - laveste karakter) / 12</p>
+
+            <h2>KIT-score (hele oplevelsen)</h2>
+            <p class="kitFormel">(3 * Bolle + 2 * Ost + 2 * Sødt + 1 * Kaffe / 9 - strafpoint</p>
+            <p>Stafpoint = (højeste karakter - laveste karakter) / 18</p>
+
+            <h2>Hvorfor en strafpoint?</h2>
+            <p>Første led er vægtet gennemsnit. Andet led er et <b>strafpoint</b> for ujævnhed, så en fantastisk
+                ost ikke kan redde en kedelig bolle</p>
+
+        </div>
+    </section>
+
+    <hr>
+
+    <section class="anmeldelser1">
 
 
         <h1>BMO-score</h1>
@@ -62,15 +103,15 @@
             <canvas id="kitScore"></canvas>
         </div>
 
-
         <h1>BMO pris</h1>
         <p>Billigste bolle med ost til den dyreste</p>
+
         <div class="bmoPriserne">
             <canvas id="bmoPris"></canvas>
         </div>
 
         <h1>Kit pris</h1>
-        <p>Billigste steder i byen for at få "hele oplevelsen"</p>
+        <p>Billigste "hele oplevelsen" til den dyreste</p>
 
         <div class="kit-pris">
             <canvas id="kitPris"></canvas>
@@ -80,7 +121,7 @@
 
         <script src="graf.js"></script>
 
-</section>
-
+    </section>
+</main>
 </body>
 </html>
