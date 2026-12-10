@@ -1,79 +1,104 @@
+* {
+    box-sizing: border-box;
+}
+
 body{
-    background-color: #ffdeba;
+    background-color: #FFF8F0;
     color: #845024;
-
-
 }
+
 header{
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    padding: 2.8rem;
-    margin-left: -1rem;
-    margin-right: -1rem;
-    margin-top: -1rem;
-
-
-}
-nav{
-    padding: 2rem;
-    background-color: #ffeede;;
-    border-color: #845024;
-    border-style: solid;
-    border-radius: 5rem;
-
-
-}
-
-.nav a, button {
-    background-color: #ffeede;
-    color: #FAA50F;
-    font-size: 2rem;
-    border-style: none;
-    font-family: cursive;
-    border-color: #845024;
-    text-decoration: none;
-}
-
-.nav button:hover{
+    margin: 0;
+    padding: 0;
+    background-color: #FFF8F0;
     color: #845024;
-    transform: translate(0px, -5px);
-    }
+    font-family: Gerogia, serif;
+    line-height: 1.5;
+}
 
-.nav1 {
-    margin-right: 1.4rem;
+header nav {
+    width: 100%;
+    display: flex;
+    justify-content: right;
+    flex-wrap: wrap;
+    background-color: #FFEEDE;
+}
+
+
+.nav {
+    display: flex;
+    justify-content: right;
+    flex-wrap: wrap;
+    color: #FFEEDE;
+}
+
+.nav img {
+    width: 100px;
+    height: 100px;
+    display: flex;
+
 
 }
-.nav2 {
-    margin-right: 1.4rem;
 
+nav a {
+    background: transparent;
+    text-decoration: none;
+    color: #ff642f;
+    font-size: 1rem;
+    padding: 2rem 1rem;
+    cursor: pointer;
+    font-family: "Comic Sans MS", cursive;
 }
+
+
+
+
+nav a:hover {
+    color: #C93A0C;
+    transform: translateY(2px);
+}
+
+.hero img {
+    width: 300px;
+    height: 300px;
+    justify-content: center;
+    margin: 2rem;
+}
+
+
 
 main{
     text-align: center;
-    font-family: cursive;
+    font-family: "Comic sans MS", cursive;
 }
-main h1{
-    font-size: 2rem;
-    text-transform: capitalize;
 
+
+main h1{
+    font-size: 3rem;
+    text-transform: capitalize;
 }
+
 p{
     text-align: left;
-
+    font-size: 1.2rem;
+    font-family: "Bodoni 72", sans-serif;
 }
 
 .hero{
     margin-bottom: 5rem;
 }
 
-hr{
-    background-color: #845024;
-    height: 0.1rem;
-    width: 80%;
-    border-style: none;
 
+
+hr {
+    width: 100%;
+    border: none;
+    border-top: 0.2rem solid #C93A0C;
+    margin: 0.5rem auto;
+    padding: 0.5rem;
 }
+
+
 .boks{
     font-weight: bold;
     color: #85460f;
@@ -120,195 +145,6 @@ hr{
     margin-bottom: 5rem;
     margin-right: 15%;
     margin-left: 15%;
-}
-
-
-/* Grafer.html CSS */
-body hr {
-    width: 100%;
-    margin: 28px auto;
-    border: none;
-}
-
-.anmeldelser {
-    background-color: #ffeede;
-    padding: 3rem;
-    border-style: solid;
-    border-color: #845024;
-    margin-top: 5rem;
-    margin-bottom: 5rem;
-    margin-right: 15%;
-    margin-left: 15%;
-}
-.anmeldelser p{
-    font-weight: bold;
-    color: #85460f;
-    padding: 1rem;
-    font-size: 1.20rem;
-    background-color: #ffab3d;
-    width: 80%;
-    border-style: groove;
-    border-color: #845024;
-    height: 8.5rem;
-    border-radius: 3rem;
-    margin: 2rem auto;
-    box-shadow: 0 1.6rem 0.8rem rgba(0, 0, 0, 0.08);
-}
-
-.faktaContainer {
-    background-color: #ffeede;
-    padding: 3rem;
-    border-style: solid;
-    border-color: #845024;
-    margin-top: 5rem;
-    margin-bottom: 5rem;
-    margin-right: 15%;
-    margin-left: 15%;
-
-}
-
-.faktaContainer p{
-    font-weight: bold;
-    color: #85460f;
-    padding: 1rem;
-    font-size: 1.20rem;
-    background-color: #ffab3d;
-    width: 80%;
-    border-style: groove;
-    border-color: #845024;
-    height: 7rem;
-    border-radius: 3rem;
-    margin: 2rem auto;
-    box-shadow: 0 1.6rem 0.8rem rgba(0, 0, 0, 0.08);
-}
-
-.beregning {
-    background-color: #ffeede;
-    padding: 3rem;
-    border-style: solid;
-    border-color: #845024;
-    margin-top: 5rem;
-    margin-bottom: 5rem;
-    margin-right: 15%;
-    margin-left: 15%;
-}
-
-.beregning p{
-    font-weight: bold;
-    color: #85460f;
-    padding: 1rem;
-    font-size: 1.20rem;
-    background-color: #ffab3d;
-    width: 80%;
-    border-style: groove;
-    border-color: #845024;
-    height: 7em;
-    border-radius: 3rem;
-    margin: 2rem auto;
-    box-shadow: 0 1.6rem 0.8rem rgba(0, 0, 0, 0.08);
-}
-
-
-.bmoTal {
-    border-radius: 1.3rem;
-    padding: 1.5rem 1rem;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    background: #ffab3d;
-    color: #ffeede;
-
-}
-
-.gnsBmo {
-    border-radius: 1.3rem;
-    padding: 1.5rem 1rem;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    background: #ffeede;
-}
-
-.tal {
-    display: block;
-    font-size: 2.6rem;
-}
-
-.gnsBMO .tal {
-    color: #ffab3d;
-}
-
-.tal-tekst {
-    font-size: 1rem;
-}
-
-.scoreBeregning h2 {
-    margin-top: 0.8rem;
-}
-
-.bmoFormel {
-    background: #ffeede;
-    border-radius: 0.5rem;
-    padding: 2rem;
-}
-
-.kitFormel {
-    background: #ffeede;
-    border-radius: 0.5rem;
-    padding: 2rem;
-}
-
-.anmeldelser1 {
-    background-color: #ffeede;
-    padding: 3rem;
-    border-style: solid;
-    border-color: #845024;
-    margin-top: 5rem;
-    margin-bottom: 5rem;
-    margin-right: 15%;
-    margin-left: 15%;
-}
-
-.anmeldelser1 p{
-    font-weight: bold;
-    color: #85460f;
-    padding: 1rem;
-    font-size: 1.20rem;
-    background-color: #ffab3d;
-    width: 80%;
-    border-style: groove;
-    border-color: #845024;
-    height: 7rem;
-    border-radius: 3rem;
-    margin: 2rem auto;
-    box-shadow: 0 1.6rem 0.8rem rgba(0, 0, 0, 0.08);
-}
-.bmoGns {
-    position: relative;
-    width: 100%;
-    height: 33rem;
-    margin: 0.8rem 0 2rem;
-}
-
-.kitGns {
-    position: relative;
-    width: 100%;
-    margin: 0.8rem 0 2rem;
-}
-
-.bmoPriserne {
-    position: relative;
-    height: 25rem;
-    width: 100%;
-    margin: 0.8rem 0 2rem;
-}
-
-.kit-pris {
-    position: relative;
-    width: 100%;
-    margin: 0.8rem 0 2rem;
 }
 
 
@@ -363,6 +199,217 @@ input:checked + .slider:before {
     transform: translateX(26px);
 }
 /*AI kode slut*/
+
+
+
+/* Community.html og bollebasen*/
+
+h1 {
+    font-size: 2.3rem;
+    text-align: center;
+    color: #ff642f;
+    font-family: "Comic Sans MS", cursive;
+}
+
+h2 {
+    font-size: 1.5rem;
+    font-family: "Comic Sans MS", cursive;
+    color: #ff642f;
+}
+
+p {
+    text-align: left;
+    font-family: "Monaco", monospace;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.anmeldelser {
+    width: calc(100% - 2rem);
+    max-width: 850px;
+    margin: 3rem auto;
+    padding: 1.2rem;
+    background-color: #ffeede;
+    border-radius: 0.5rem;
+}
+
+
+
+.bmoTal {
+    width: 100%;
+    margin: 1rem auto;
+    padding: 1.2rem;
+    text-align: center;
+    border-radius: 1rem;
+    background: #ff642f;
+    color: #FFF8F0;
+}
+
+.bmoTal h2 {
+    color: #FFF8F0;
+}
+
+.gnsBmo {
+    width: 100%;
+    margin: 1rem auto;
+    padding: 1.2rem;
+    text-align: center;
+    border-radius: 1rem;
+    background: #FFF8F0;
+    color: #ff642f;
+}
+
+.tal {
+    display: block;
+    font-size: 2.2rem;
+    font-weight: bold;
+}
+
+.tal-tekst {
+    font-size: 1rem;
+}
+
+.tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+    margin: 2rem 0;
+}
+
+.tab {
+    flex: 1;
+    max-width:180px;
+    min-height: 48px;
+    padding: 0.8rem 1.5rem;
+    background-color: #FFF8F0;
+    color: #85460f;
+    border: 2px solid #845024;
+    border-radius: 0.8rem;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.tab:hover {
+    background-color: #A76B3D;
+    transform: translateY(-2px);
+}
+
+.tab.active {
+    background-color: #845024;
+    color: #FFEEDE;
+    border: 1px solid #FFEEDE;
+}
+
+#tabel {
+    width: 100%;
+    margin: 2rem auto;
+}
+
+.tabel-ramme {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    background-color: #FFF8F0;
+    border-radius: 1rem;
+    padding: 1rem;
+    overflow-x: auto;
+}
+
+
+.beregning {
+    width: calc(100% - 2rem);
+    max-width: 850px;
+    margin: 0.3rem auto;
+    background-color: #ffeede;
+    border: 1px solid #845024;
+    border-radius: 0.2rem;
+}
+
+.beregning-dropdown summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background-color: #F5A033;
+    color: #FFEEDE;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    list-style: none;
+}
+
+.beregning-dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+.beregning-dropdown .pil {
+    font-size: 1.2rem;
+    transition: transform 0.3s ease;
+}
+
+.beregning-dropdown[open] .pil {
+    transform: rotate(180deg);
+}
+
+.scoreBeregning {
+    padding: 1rem;
+}
+
+.scoreBeregning h2 {
+    margin-top: 1.5rem;
+}
+
+.tal {
+    display: block;
+    font-size: 2.6rem;
+}
+
+.gnsBMO .tal {
+    color: #ffab3d;
+}
+
+.tal-tekst {
+    font-size: 1rem;
+}
+
+.scoreBeregning h2 {
+    margin-top: 0.8rem;
+}
+
+.bmoFormel {
+    background: #ffeede;
+    border-radius: 0.5rem;
+    padding: 2rem;
+}
+
+.kitFormel {
+    background: #ffeede;
+    border-radius: 0.5rem;
+    padding: 1rem;
+}
+
+
+
+.kitBoks {
+    width: calc(100% - 2rem);
+    max-width: 850px;
+    margin: 1.5rem auto;
+    padding: 1.2rem;
+    background-color: #ffeede;
+    border: 1px solid #845024;
+    border-radius: 0.2rem;
+}
+
+
+
+.kilde footer {
+    max-width: 850px;
+    margin: auto;
+    padding: 1.5rem;
+    background-color: #ffeede;
+}
+
 
 
 @media screen and (max-width: 767px) {
