@@ -117,3 +117,35 @@ app.get('/bagerierDropdownCommunity', (req, res) => {
             }
         });
 });
+
+// Vi har kopieret vores ovenstående funktion og genbrugt det meste. Vi har udelukkende
+// tilføjet et nyt endpoint og rettet vores sql query.
+app.get('/bagerierCommunity', (req, res) => {
+
+    // Vi gemmer det bageri-ID, som vi modtager fra frontenden.
+    // Vi udspørger databasen efter ratings ud fra et bageri-ID.
+    connection.query(`
+                SELECT distinct bageri_navn, bageri_id
+                FROM bageri
+                         INNER JOIN aicommunity_anmeldelser
+                                    ON bageri.bageri_id = aicommunity_anmeldelser.Bageri_bageri_id
+                ORDER by bageri_navn
+        `,
+
+        // Vi indsætter vores bageri-ID i vores placeholder (?).
+        // Det gør, at vi kan genbruge samme query til alle bagerier.
+
+        // Vi modtager svaret fra databasen.
+        (error, result) => {
+
+            // Hvis der forekommer en fejl, logger vi den og sender en fejlbesked.
+            if (error) {
+                console.log(error);
+                res.status(500).send("Database error");
+            } else {
+
+                // Hvis der ikke er en fejl, sender vi vores data til frontenden.
+                res.send(result);
+            }
+        });
+});
