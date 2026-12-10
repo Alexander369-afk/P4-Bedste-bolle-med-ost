@@ -44,7 +44,6 @@ const connection = db.createConnection({
 
 app.get('/specialister/bolleReviews', (req, res) => {
 
-    const allowedSorting= ["ost","kaffe","soedt","bolle","smoer"]
     const ostInput = tailoredSorting(Number(req.query.ost ?? 3))
     const bolleInput = tailoredSorting(Number(req.query.bolle ?? 3))
     const kaffeInput = tailoredSorting(Number (req.query.kaffe ?? 3))
