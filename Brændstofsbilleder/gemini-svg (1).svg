@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 40" width="100%" height="40">
+  <g font-family="system-ui, -apple-system, sans-serif" font-size="13">
+    
+    <text x="10" y="24" fill="#6D4C41" font-weight="500">Hjem</text>
+    <path d="M 52 17 L 57 21 L 52 25" fill="none" stroke="#A1887F" stroke-width="1.8" stroke-linecap="round" />
+    
+    <text x="68" y="24" fill="#6D4C41" font-weight="500">København</text>
+    <path d="M 148 17 L 153 21 L 148 25" fill="none" stroke="#A1887F" stroke-width="1.8" stroke-linecap="round" />
+    
+    <text x="165" y="24" fill="#6D4C41" font-weight="500">Nørrebro</text>
+    <path d="M 230 17 L 235 21 L 230 25" fill="none" stroke="#A1887F" stroke-width="1.8" stroke-linecap="round" />
+    
+    <rect x="246" y="6" width="112" height="28" rx="14" fill="#FFF3E0" />
+    <text x="258" y="24" fill="#E65100" font-weight="600">Bedste BMO 🏆</text>
+  </g>
+</svg>

@@ -57,7 +57,7 @@ app.get('/specialister/bolleReviews', (req, res) => {
                 FROM ANMELDELSER
                 ORDER BY (bmo_score * 2 + tailoredScore) DESC
                 ";
-    
+   
     })
     
     connection.query (error, results) => {
