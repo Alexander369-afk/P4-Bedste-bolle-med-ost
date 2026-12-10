@@ -8,120 +8,77 @@
 </head>
 <body>
 <header>
+
     <header>
         <div class="nav">
             <nav>
-                <a href="forside.html">
-                    <button class="nav1">Forside</button>
-                </a>
-                <a href="grafer.html">
-                    <button class="nav2">Grafer</button>
-                </a>
-                <a href="community.html">
-                    <button class="nav3">Community</button>
-                </a>
+                <a href="forside.html">Forside</a>
+                <a href="bollebasen.html">Bollebasen</a>
+                <a href="community.html">Community</a>
+                <img src="../Assecories/logo/logo_2.png" alt="BMO logo">
+                <hr>
             </nav>
         </div>
     </header>
 
 </header>
 <main>
-    Oprette en anmeldesle:
+    <section class="container">
+        <h1>Skriv din BMO anmedelse</h1>
+        <p>Giv karakterer fra 1 til 6. dine scorer bliver udregnet automatisk.</p>
 
-    Knap:
-    <label class="switch">
-        <input type="checkbox">
-        <span class="slider"></span>
-    </label>
-    <article class="reviews-container">
-        <li></li>
-    </article>
+        <label class="switch">
+            <input type="checkbox">
+            <span class="slider"></span>
+        </label>
+        <article class="reviews-container">
+        </article>
+
+
+        <form id="anmeldelseForm">
+            <div class="label">
+                <div>
+                    <label for="bolle">Bolle</label>
+                    <input type="number" id="bolle" min="1" max="6" step="0.5" inputmode="decimal">
+                </div>
+                <div>
+                    <label for="ost">Ost</label>
+                    <input type="number" id="ost" min="1" max="6" step="0.5" inputmode="decimal">
+                </div>
+
+                <div>
+                    <label for="smoer">Smør</label>
+                    <input type="number" id="smoer" min="1" max="6" step="0.5" inputmode="decimal">
+                </div>
+
+                <div>
+                    <label for="kaffe">Kaffe</label>
+                    <input type="number" id="kaffe" min="1" max="6" step="0.5" inputmode="decimal">
+                </div>
+
+                <div>
+                    <label for="soedt">Sødt</label>
+                    <input type="number" id="soedt" min="1" max="6" step="0.5" inputmode="decimal">
+                </div>
+            </div>
+            <p class="fejl" id="fejlTekst" role="alert"></p>
+        </form>
+
+        <div class="resultat">
+            <div class="score-boks" id="bmoBoks">
+                <span class="score-tal" id="bmoResultat">-</span>
+                <span class="score-info" id="bmoInfo">Udfyld bolle, ost, smør.</span>
+            </div>
+        </div>
+
+        <div class="resultat">
+            <div class="score-boks" id="bitBoks">
+                <span class="score-tal" id="kitResultat">-</span>
+                <span class="score-info" id="kitInfo">Udfyld alle fem karakterer.</span>
+            </div>
+        </div>
+    </section>
 </main>
-
-    <label for="brugerAnmeldelser" id="brugerAnmeldelser"></label>
-
-    <label for="brugerAnmeldelse" id="brugerAnmeldelse"></label>
-
-    <label for="bageri" id="bageri"></label>
-
-    <label for="bmoPris" id="bmoPris"></label>
-
-    <label for="KitPris" id="KitPris"></label>
-
-    <label for="Kommentarer" id="Kommentarer"></label>
-
-
-    <label for="osteType" id="oste"></label>
-    <select id="osteType">
-        <option value="">ostetype1</option>
-        <option value="">ostetype2</option>
-        <option value="">ostetype3</option>
-        <option value="">ostetype4</option>
-        <option value="">ostetype5</option>
-    </select>
-
-    <label for="brugerBmoScore" id="brugerBmoScore">Beregne i front-enden</label>
-
-    <div class="eksperterReview">
-        <label for="kitScore" id="kitScore"></label>
-    </div>
-
-    <div class="smoer">
-        <label for="GodSmoer" id="selectSmoer"></label>
-        <select id="GodSmoer">
-            <option value="">smør1</option>
-            <option value="">smør2</option>
-            <option value="">smør3</option>
-            <option value="">smør4</option>
-        </select>
-    </div>
-
-
-    <div class="bolle">
-        <label for="GodBolle" id="selectBolle"></label>
-        <select id="GodBolle">
-            <option value="">bolle1</option>
-            <option value="">bolle2</option>
-            <option value="">bolle3</option>
-            <option value="">bolle4</option>
-        </select>
-    </div>
-
-
-    <div class="ost">
-        <label for="GodOst" id="selectOst"></label>
-        <select id="GodOst">
-            <option value="">ost1</option>
-            <option value="">ost2</option>
-            <option value="">ost3</option>
-            <option value="">ost4</option>
-        </select>
-    </div>
-
-    <div class="kaffe">
-        <label for="GodKaffe" id="selectKaffe"></label>
-        <select id="GodKaffe">
-            <option value="">kaffe1</option>
-            <option value="">kaffe2</option>
-            <option value="">kaffe3</option>
-            <option value="">kaffe4</option>
-        </select>
-    </div>
-
-
-    <div class="soedt">
-        <label for="GodSoedt" id="selectSoedt"></label>
-        <select id="GodSoedt">
-            <option value="">sødt1</option>
-            <option value="">sødt2</option>
-            <option value="">sødt3</option>
-            <option value="">sødt4</option>
-        </select>
-    </div>
-
-
-
-
 
 
 <script src="community.js"></script>
