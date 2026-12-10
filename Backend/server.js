@@ -39,7 +39,7 @@ const connection = db.createConnection({
     database: process.env.DB_DATABASE
 });
 
-const allowedSorting= ["ost","kaffe","soedt","bolle","smoer"]
+
 
 
 app.get('/specialister/bolleReviews', (req, res) => {
@@ -50,17 +50,20 @@ app.get('/specialister/bolleReviews', (req, res) => {
     const kaffeInput = tailoredSorting(Number (req.query.kaffe ?? 3))
     const smoerInput = tailoredSorting(Number (req.query.smoer ?? 3))
     const soedtInput = tailoredSorting(Number (req.query.soedt ?? 3))
-    const tailoredTotal = ostInput + bolleInput +kaffeInput +smoerInput +soedtInput 
 
-    const sql = "SELECT *,
-                (ost * ? + kaffe * ? + soedt * ? + bolle * ? + smoer * ? /?) AS tailoredScore
+    const tailoredTotal = ostInput + bolleInput +kaffeInput +smoerInput +soedtInput;
+
+    const sql = `SELECT *,
+                ((ost * ? + bolle * ? + kaffe * ? + smoer * ? + soedt * ?) /?) AS tailoredScore
                 FROM ANMELDELSER
                 ORDER BY (bmo_score * 2 + tailoredScore) DESC
-                ";
+                `;
    
-    })
+    const inputValues = [ostInput,bolleInput,kaffeInput,smoerInput,soedtInput,tailoredTotal]
+
     
-    connection.query (error, results) => {
+    
+    connection.query(sql, inputValues, (error, results) => {
       if (error) {
             return res.status(500).send(error.message);
         }
@@ -74,7 +77,7 @@ app.get('/specialister/bolleReviews', (req, res) => {
     app.get('/specialister/bageri', (req, res) => {
     
 
-    connection.query("SELECT * FROM BAGERI", (error, results) => {
+    connection.query("SELECT BAGERI_NAVN FROM BAGERI", (error, results) => {
       if (error) {
             return res.status(500).send(error.message);
         }
