@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <linearGradient id="bunGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE0B2" />
+      <stop offset="35%" stop-color="#D84315" />
+      <stop offset="75%" stop-color="#A1887F" />
+      <stop offset="100%" stop-color="#5D4037" />
+    </linearGradient>
+  </defs>
+  <g>
+    <path d="M 16 54 C 16 32, 32 18, 50 18 C 68 18, 84 32, 84 54 C 84 72, 70 82, 50 82 C 30 82, 16 72, 16 54 Z" fill="url(#bunGrad)" stroke="#4E2C0C" stroke-width="2.5" stroke-linejoin="round" />
+    <path d="M 16 54 C 16 72, 30 82, 50 82 C 70 82, 84 72, 84 54" fill="none" stroke="#4E2C0C" stroke-width="2.5" />
+    
+    <path d="M 32 32 C 38 40, 52 48, 68 56" fill="none" stroke="#FFE0B2" stroke-width="4.5" stroke-linecap="round" />
+    <path d="M 32 32 C 38 40, 52 48, 68 56" fill="none" stroke="#4E2C0C" stroke-width="2" stroke-linecap="round" />
+    <path d="M 68 32 C 60 40, 42 50, 32 58" fill="none" stroke="#FFE0B2" stroke-width="4.5" stroke-linecap="round" />
+    <path d="M 68 32 C 60 40, 42 50, 32 58" fill="none" stroke="#4E2C0C" stroke-width="2" stroke-linecap="round" />
+    
+    <circle cx="44" cy="34" r="0.9" fill="#3E2723" />
+    <circle cx="56" cy="38" r="0.9" fill="#3E2723" />
+    <circle cx="48" cy="58" r="0.9" fill="#3E2723" />
+    <circle cx="52" cy="50" r="0.9" fill="#3E2723" />
+    <path d="M 44 24 C 42 26, 44 28, 48 26" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.6" />
+  </g>
+</svg>

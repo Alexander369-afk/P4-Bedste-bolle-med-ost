@@ -1,0 +1,92 @@
+const path = require('path');
+require('dotenv').config({ path: path.resolve(__dirname, '../.env') });
+console.log("Bruger:", process.env.DB_USER);
+console.log("Adgangskode fundet:", !!process.env.DB_PASSWORD);
+const express = require('express');
+const cors = require('cors');
+const db = require('mysql2');
+
+
+const app = express();
+const port = 3000;
+
+app.use(cors());
+app.use(express.json());
+
+const connection = db.createConnection({
+    host: process.env.DB_HOST,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_DATABASE
+});
+
+
+app.post('/community/opret/anmeldelser', (req, res) =>{
+    const brugerAnmeldelserId = req.aicommunity_anmeldelser.aicommunity_anmeldelser_id
+    const brugerAnmeldelsenId = req.aicommunity_anmeldelser.aicommunity_anmelder_aicommunity_anmelder_id
+    const bageriID = req.aicommunity_anmeldelser.Bageri_bageri_id
+    const bmoPris = req.aicommunity_anmeldelser.pris_bmo
+    const osteType = req.aicommunity_anmeldelser.oste_type
+    const brugerBmoScore = req.aicommunity_anmeldelser.bmo_score
+    const kitScore = req.aicommunity_anmeldelser. kit_score
+    const GodSmoer = req.aicommunity_anmeldelser.smoer
+    const GodBolle = req.aicommunity_anmeldelser.bolle
+    const GodOst = req.aicommunity_anmeldelser.ost
+    const GodKaffe = req.aicommunity_anmeldelser.kaffe
+    const GodSoedt = req.aicommunity_anmeldelser.soedt
+    const KitPris = req.aicommunity_anmeldelser.pris_kit
+    const Kommentarer = req.aicommunity_anmeldelser.kommentar
+
+    connection.query(
+        `INSERT INTO aicommunity_anmeldelser
+(aicommunity_anmeldelser_id, 
+ aicommunity_anmelder_aicommunity_anmelder_id,
+ Bageri_bageri_id,
+ pris_bmo,
+ oste_type,
+ bmo_score,
+ kit_score,
+ smoer,
+ bolle,
+ ost,
+ kaffe,
+ soedt,
+ pris_kit,
+ kommentar), 
+ VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [aicommunity_anmeldelser_id, aicommunity_anmelder_aicommunity_anmelder_id,
+            Bageri_bageri_id, pris_bmo, oste_type, bmo_score, kit_score, smoer,
+            bolle, ost, kaffe, soedt, pris_kit, kommentar],
+        (error, results) => {
+            if (error) res.send(error.message)
+            res.send("Tak for din anmeldelse");
+        });
+});
+
+
+app.get('/community/anmeldelser', (req, res) => {
+    connection.query(
+        `SELECT * FROM aicommunity_anmeldelser`, (error, results) => {
+            res.send(results)
+        });
+
+})
+//Skal slettes senere, da den også er i server.js
+app.get('/specialister/bolleReviews', (req, res) => {
+
+
+    connection.query("SELECT * FROM ANMELDELSER", (error, results) => {
+        if (error) {
+            return res.status(500).send(error.message);
+        }
+
+        res.json(results);
+    });
+
+
+});
+
+
+app.listen(port, () => {
+    console.log(`Example app listening on port ${port}`);
+});
