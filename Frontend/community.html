@@ -7,7 +7,6 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
 
     <header>
         <div class="nav">
@@ -15,28 +14,38 @@
                 <a href="forside.html">Forside</a>
                 <a href="bollebasen.html">Bollebasen</a>
                 <a href="community.html">Community</a>
-                <img src="../Assecories/logo/logo_2.png" alt="BMO logo">
+                <img class="bmo-logo" src="../Assecories/logo/logo_2.png" alt="BMO logo">
                 <hr>
             </nav>
         </div>
     </header>
 
-</header>
-<main>
-    <section class="container">
-        <h1>Skriv din BMO anmedelse</h1>
-        <p>Giv karakterer fra 1 til 6. dine scorer bliver udregnet automatisk.</p>
+    <main>
+        <section class="container">
+            <h1>Skriv din BMO anmedelse</h1>
+            <p>Giv karakterer fra 1 til 6. dine scorer bliver udregnet automatisk.</p>
 
-        <label class="switch">
-            <input type="checkbox">
-            <span class="slider"></span>
-        </label>
-        <article class="reviews-container">
-        </article>
+            <label class="switch">
+                <input type="checkbox">
+                <span class="slider"></span>
+            </label>
+            <article class="reviews-container">
+            </article>
+        </section>
+    </main>
 
 
-        <form id="anmeldelseForm">
-            <div class="label">
+
+    <div class="bageriDropdown">
+
+        <form class="bageri" id="anmeldelseForm">
+            <label for="bagerier">Vælg besøgte bageri</label>
+            <select id="bagerier" name="bageri_id" required>
+                <option value="">vælg et bageri</option>
+            </select>
+
+
+        <div class="karakter-label">
                 <div>
                     <label for="bolle">Bolle</label>
                     <input type="number" id="bolle" min="1" max="6" step="0.5" inputmode="decimal">
@@ -62,23 +71,27 @@
                 </div>
             </div>
             <p class="fejl" id="fejlTekst" role="alert"></p>
-        </form>
 
-        <div class="resultat">
+
+            <section class="resultat">
+
+        <div class="bmo-resultat">
             <div class="score-boks" id="bmoBoks">
                 <span class="score-tal" id="bmoResultat">-</span>
                 <span class="score-info" id="bmoInfo">Udfyld bolle, ost, smør.</span>
             </div>
         </div>
 
-        <div class="resultat">
-            <div class="score-boks" id="bitBoks">
+        <div class="kit-resultat">
+            <div class="score-boks" id="kitBoks">
                 <span class="score-tal" id="kitResultat">-</span>
                 <span class="score-info" id="kitInfo">Udfyld alle fem karakterer.</span>
             </div>
         </div>
-    </section>
-</main>
+            </section>
+    </form>
+    </div>
+
 
 
 <script src="community.js"></script>
