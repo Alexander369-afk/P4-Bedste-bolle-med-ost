@@ -1,29 +1,90 @@
-    //Knap til at slå bruger reviews fra (DOM)
-    fetch("http://localhost:3000/specialister/bolleReviews")
-        .then(response => response.json())
-
-
-
-    fetch("http://localhost:3000/community/anmeldelser")
-        .then(response => response.json())
-    //Skal være i parameteren (brugerR)
-
+//Find HTML-elementerne (DOM-referencer)
     const brugerReviewsKnap  = document.querySelector(".switch input");
     const container = document.querySelector(".reviews-container");
 
+    //Oprettelse af tomme arrays til data. Fungere som lokal lagring for de data, der hentes fra serveren.
     let professionelleReviews = [];
     let brugerReviews = [];
 
+//Definére funktionen, der viser data på siden (RenderData).
+//Funktionen modtager en liste af anmeldelser (data) som parameter og udfører tre ting.
     function RenderData(data) {
         container.textContent = "";
 
         data.forEach((review) => {
-            const divBoks = document.createElement("div");
-            divBoks.textContent = JSON.stringify(review);
+            const reviewId = review.Anmelder_Anmelder_id || review.aicommunity_anmeldelser_id
+            const divBoks = document.createElement("article");
+            divBoks.classList.add("review-card");
+
+           const titel = document.createElement("h3");
+           titel.textContent = "Review ID: " + reviewId;
+
+           const tekst = document.createElement("p");
+           tekst.textContent = review.kommentar;
+
+           const bageri = document.createElement("p");
+           bageri.textContent = "Bageri: : " + review.Bageri_bageri_id;
+
+           const prisBmo = document.createElement("p");
+           prisBmo.textContent = "Pris på bmo: " + review.pris_bmo;
+
+           const ostType = document.createElement("p");
+           ostType.textContent = "Oste type: " + review.oste_type;
+
+           const bmoScore = document.createElement("p");
+            bmoScore.textContent = "BMO Score: " + review.bmoScore;
+
+           const kitScore = document.createElement("p");
+            kitScore.textContent = "Kit Score: " + review.kitScore;
+
+           const smoer = document.createElement("p");
+            smoer.textContent = "Smør Score: " + review.smoer;
+
+           const bolle = document.createElement("p");
+           bolle.textContent = "Bolle Score: " + review.bolle;
+
+           const ost = document.createElement("p");
+           ost.textContent = "Ost score: " + review.oste;
+
+           const kaffe = document.createElement("p");
+           kaffe.textContent = "Kaffe Score: " + review.kaffe;
+
+           const soedt = document.createElement("p");
+           soedt.textContent = "Sødt Score: " + review.soedt;
+
+           const prisKit = document.createElement("p");
+            prisKit.textContent = "Prisen på kit'en: " + review.prisKit;
+
+           const besoegsdato = document.createElement("p");
+           besoegsdato.textContent = "Besøgsdato: " + review.besoegsdato;
+
+           const link = document.createElement("p");
+            link.textContent = "Link: " + review.link;
+
+
+            divBoks.appendChild(titel);
+            divBoks.appendChild(tekst);
+            divBoks.appendChild(bageri);
+            divBoks.appendChild(prisBmo);
+            divBoks.appendChild(ostType);
+            divBoks.appendChild(bmoScore);
+            divBoks.appendChild(kitScore);
+            divBoks.appendChild(smoer);
+            divBoks.appendChild(bolle);
+            divBoks.appendChild(ost);
+            divBoks.appendChild(kaffe);
+            divBoks.appendChild(soedt);
+            divBoks.appendChild(prisKit);
+            divBoks.appendChild(besoegsdato);
+            divBoks.appendChild(link);
             container.appendChild(divBoks);
-            })
+        });
     }
 
+//Definér funktionen der vælger visning (visReviews)
+//Her tjekkes tilstanden på checkboxen via .checked (som returnerer true eller false).
+//Er kontakten slået til (true), sendes brugerAnmeldelser videre til RenderData()
+//Er kontakten slået fra (false), vises professionelleReviews i stedet.
     function visReviews() {
         if (brugerReviewsKnap.checked){
             RenderData(brugerReviews)
@@ -32,12 +93,16 @@
             RenderData(professionelleReviews)
         }
     }
+
+//Hvad der sker, når man trykker på knappen/slår til og fra.
     brugerReviewsKnap.addEventListener('change', function() {
         console.log("Vis bruger reviews", brugerReviewsKnap.checked);
         visReviews()
     });
 
+//Hent data fra backend-serveren (hentData)
     async function hentData() {
+        //Rådata fra serveren omdannes til JavaScript-arrays og gemmes i variablerne fra de tomme arrays.
         const responseProfessionelle = await fetch("http://localhost:3000/specialister/bolleReviews");
         professionelleReviews = await responseProfessionelle.json();
         console.log("Professionelle:", professionelleReviews[0]);
@@ -46,8 +111,10 @@
         brugerReviews = await responseBruger.json();
         console.log("Brugere:", brugerReviews[0]);
 
+        //Kalder funktionen "visReviews", så brugeren ser de professionelle anmeldelser som standard.
         visReviews();
     }
+//Kalder funktionen
     hentData();
 
 
