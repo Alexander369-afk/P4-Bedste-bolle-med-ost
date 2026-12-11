@@ -2,12 +2,11 @@
     const brugerReviewsKnap  = document.querySelector(".switch input");
     const container = document.querySelector(".reviews-container");
 
-    //Oprettelse af tomme arrays til data. Fungere som lokal lagring for de data, der hentes fra serveren.
+    //Oprettelse af tomme arrays til data.
     let professionelleReviews = [];
     let brugerReviews = [];
 
-//Definére funktionen, der viser data på siden (RenderData).
-//Funktionen modtager en liste af anmeldelser (data) som parameter og udfører tre ting.
+//Viser dataen på siden.
     function RenderData(data) {
         container.textContent = "";
 
@@ -82,15 +81,15 @@
     }
 
 //Definér funktionen der vælger visning (visReviews)
-//Her tjekkes tilstanden på checkboxen via .checked (som returnerer true eller false).
-//Er kontakten slået til (true), sendes brugerAnmeldelser videre til RenderData()
-//Er kontakten slået fra (false), vises professionelleReviews i stedet.
-    function visReviews() {
+const reviewTekst = document.getElementById('reviewTekst');
+function visReviews() {
         if (brugerReviewsKnap.checked){
-            RenderData(brugerReviews)
+            reviewTekst.textContent = "Vis professionelle reviews";
+            RenderData(brugerReviews);
         }
         else{
-            RenderData(professionelleReviews)
+            reviewTekst.textContent = "Vis bruger reviews";
+            RenderData(professionelleReviews);
         }
     }
 

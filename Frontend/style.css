@@ -8,8 +8,6 @@ html {
     scroll-behavior: smooth;
 }
 
-
-
 body{
     margin: 0;
     padding: 0;
@@ -27,31 +25,38 @@ canvas {
 
 /* forside.html */
 
-header {
+.main-header {
     background: #ffeede;
-    padding:  0.2rem;
     display: block;
     justify-content: space-between;
     align-items: center;
 }
 
-
-.hero header {
-    text-align: center;
-    padding: 2rem;
-    width: 100%;
-    display: block;
-    flex-wrap: wrap;
-    background-color: #FFEEDE;
+.main-header hr{
+    margin-bottom: -2rem;
 }
 
+.hero-header {
+    text-align: center;
+    padding: 2rem;
+    background-color: #ffeede;
+
+}
+
+.hero{
+    margin-bottom: -2rem;
+}
 
 .hero-header img {
     width: 5rem;
     height:5rem;
 }
 
-
+.bmo-logo {
+    width: 7rem;
+    height: 7rem;
+    display: block;
+}
 
 nav {
     display: flex;
@@ -61,6 +66,16 @@ nav {
     padding: 0.5rem;
 }
 
+nav a {
+    display: block;
+    color: #ff642f;
+    padding: 0.1rem 1.4rem;
+    border: none;
+    text-decoration: none;
+    cursor: pointer;
+    font-family: "Comic Sans MS";
+    font-size: 1.5rem;
+}
 
 .knap {
     display: block;
@@ -282,28 +297,8 @@ input:checked + .slider:before {
         gap: 0.8rem;
         margin: 0.7rem 0 1rem;
     }
-
-
 }
 
-
-.bmo-logo {
-    width: 6rem;
-    height: 6rem;
-    display: block;
-
-}
-
-nav a {
-    display: block;
-    color: #ff642f;
-    padding: 0.8rem 1.4rem;
-    border: none;
-    text-decoration: none;
-    cursor: pointer;
-    font-family: "Comic Sans MS";
-    font-size: 1.5rem;
-}
 
 nav a :hover {
     color: #C93A0C;
