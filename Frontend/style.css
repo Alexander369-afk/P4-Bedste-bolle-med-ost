@@ -200,7 +200,12 @@ input:focus, select:focus {
 }
 
 
+.bodyCommunity{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 
+}
 
 /* AI kode start. community.html*/
 .switch {
