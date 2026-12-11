@@ -29,7 +29,7 @@ canvas {
 
 header {
     background: #ffeede;
-    padding:  1rem;
+    padding:  0.2rem;
     display: block;
     justify-content: space-between;
     align-items: center;
@@ -38,7 +38,7 @@ header {
 
 .hero header {
     text-align: center;
-    padding: 2rem 1rem;
+    padding: 2rem;
     width: 100%;
     display: block;
     flex-wrap: wrap;
@@ -47,8 +47,8 @@ header {
 
 
 .hero-header img {
-    width: 300px;
-    height: 300px;
+    width: 5rem;
+    height:5rem;
 }
 
 
@@ -63,28 +63,17 @@ nav {
 
 
 .knap {
-    text-decoration: none;
-    color: #ff642f;
-    font-size: 1rem;
-    padding: 0.5rem 0.6rem;
-    cursor: pointer;
-    font-family: "Comic Sans MS", cursive;
-}
-
-
-
-.knap {
     display: block;
     color: #ff642f;
     padding: 0.8rem 1.4rem;
     border: none;
     text-decoration: none;
     cursor: pointer;
-    font-family: "Comic Sans MS", cursive;
+    font-family: "Comic Sans MS";
     font-size: 1.5rem;
 }
 
-.knap :hover {
+a:hover {
     color: #C93A0C;
     transform: translateY(2px);
 }
@@ -101,14 +90,14 @@ h1 {
     font-size: 2.3rem;
     text-align: center;
     color: #ff642f;
-    font-family: "Comic Sans MS", cursive;
+    font-family: "Comic Sans MS";
 }
 
 
 
 h2 {
     font-size: 1.5rem;
-    font-family: "Comic Sans MS", cursive;
+    font-family: "Comic Sans MS";
     color: #ff642f;
 }
 
@@ -116,7 +105,7 @@ h2 {
 
 p {
     text-align: left;
-    font-family: "Monaco", monospace;
+    font-family: "Comic Sans MS";
     font-size: 1rem;
     font-weight: 700;
     line-height: 1.5;
@@ -132,23 +121,19 @@ hr {
     padding: 0.5rem;
 }
 
-
 .boks{
-    font-weight: bold;
-    color: #85460f;
-    padding: 0.8rem 1rem;
-    font-size: 1.20rem;
-    background-color: #FF794D;
-    width: 80%;
-    border-style: groove;
-    border-color: #845024;
-    height: 20rem;
-    border-radius: 1rem;
-    margin: 1rem auto;
-    box-shadow: 0 1.6rem 0.8rem rgba(0, 0, 0, 0.08);
+    font-family: "Comic Sans MS";
 }
 
 
+
+
+.boks p {
+    color: #845024;
+}
+.boks h2{
+    color: #ff642f;
+}
 
 .introduktion{
     width: calc(100% - 2rem);
@@ -298,9 +283,10 @@ input:checked + .slider:before {
 
 
 .bmo-logo {
-    width: 50px;
-    height: 50px;
+    width: 6rem;
+    height: 6rem;
     display: block;
+
 }
 
 nav a {
@@ -310,7 +296,7 @@ nav a {
     border: none;
     text-decoration: none;
     cursor: pointer;
-    font-family: "Comic Sans MS", cursive;
+    font-family: "Comic Sans MS";
     font-size: 1.5rem;
 }
 

@@ -96,7 +96,7 @@
 
 //Hvad der sker, når man trykker på knappen/slår til og fra.
     brugerReviewsKnap.addEventListener('change', function() {
-        console.log("Vis bruger reviews", brugerReviewsKnap.checked);
+        brugerReviewsKnap.textContent = "Vis bruger reviews";
         visReviews()
     });
 
