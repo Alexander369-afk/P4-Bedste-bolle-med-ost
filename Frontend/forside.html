@@ -3,31 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
     <link rel="stylesheet" href="style.css">
-    <title>Title</title>
+    <title>bollemedost</title>
 </head>
 <body>
 
-    <header>
-        <div class="nav">
-            <nav>
-                <a href="forside.html">Forside</a>
-                <a href="bollebasen.html">Bollebasen</a>
-                <a href="community.html">Community</a>
-                <hr>
-            </nav>
-        </div>
+    <header class="hero-header">
+        <section class="hero">
+            <img src="../Assecories/logo/logo_2.png" alt="BMO logo">
+            <div class="hero-text">
+                <h1>Bolle med ost</h1>
+            </div>
+
+            <div class="nav">
+                <nav>
+                    <a class="knap" href="forside.html">Forside</a>
+                    <a class="knap" href="bollebasen.html">Bollebasen</a>
+                    <a class="knap" href="community.html">Community</a>
+                </nav>
+            </div>
+        </section>
     </header>
 
 <main>
-    <section class="hero">
 
-        <img src="../Assecories/logo/logo_2.png" alt="BMO logo">
-        <h1>Bolle med ost</h1>
-
-
-    </section>
-    <br>
     <section class="introduktion">
 
         <h1>Introduktion</h1>
@@ -42,7 +42,6 @@
                 Vi har lavet hjemmesiden, så DU kan finde den bedste BMO!</p>
         </div>
     </section>
-
 
     <section class="information">
 
@@ -76,15 +75,41 @@
             </div>
     </section>
 
-    <section class="kort">
-        <h1>Kort</h1>
+
+    <section class="radar-container">
+
+        <h2>Radarchart</h2>
+    <hr>
+        <div class="radar-filtre">
+
+            <label for="bageriNavn">Vælg et Bageri</label>
+            <select id="bageriNavn">
+                <option>Vælg et Bageri</option>
+            </select>
+            <canvas id="bmoRadar"></canvas>
+
+        </div>
+
         <hr>
-        <div class="boks">
-            <h3>Her kan du se et Radar chart</h3>
-            <p></p>
+
+        <div class="ai-filtre">
+            <label for="bageriNavnAI">Sammenlign valgte bageriet med en anden bageri her!</label>
+            <select id="bageriNavnAI">
+                <option>Vælg et Bageri</option>
+            </select>
+            <canvas id="bmoRadarAI"></canvas>
+        </div>
+
+            <hr>
+
+        <div class="chart-container">
+
+            <canvas id="chart3"></canvas>
         </div>
     </section>
 
+
+    <script src="chart.js"></script>
 
 </main>
 

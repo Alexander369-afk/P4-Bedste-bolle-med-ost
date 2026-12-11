@@ -2,90 +2,124 @@
     box-sizing: border-box;
 }
 
-body{
-    background-color: #FFF8F0;
-    color: #845024;
+
+
+html {
+    scroll-behavior: smooth;
 }
 
-header{
+
+
+body{
     margin: 0;
     padding: 0;
     background-color: #FFF8F0;
     color: #845024;
-    font-family: Gerogia, serif;
-    line-height: 1.5;
 }
 
-header nav {
+img {
+    max-width: 100%;
+}
+
+canvas {
+    max-width: 100%;
+}
+
+/* forside.html */
+
+header {
+    background: #ffeede;
+    padding:  1rem;
+    display: block;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+.hero header {
+    text-align: center;
+    padding: 2rem 1rem;
     width: 100%;
-    display: flex;
-    justify-content: right;
+    display: block;
     flex-wrap: wrap;
     background-color: #FFEEDE;
 }
 
 
-.nav {
+.hero-header img {
+    width: 300px;
+    height: 300px;
+}
+
+
+
+nav {
     display: flex;
     justify-content: right;
     flex-wrap: wrap;
     color: #FFEEDE;
+    padding: 0.5rem;
 }
 
-.nav img {
-    width: 100px;
-    height: 100px;
-    display: flex;
 
-
-}
-
-nav a {
-    background: transparent;
+.knap {
     text-decoration: none;
     color: #ff642f;
     font-size: 1rem;
-    padding: 2rem 1rem;
+    padding: 0.5rem 0.6rem;
     cursor: pointer;
     font-family: "Comic Sans MS", cursive;
 }
 
 
 
+.knap {
+    display: block;
+    color: #ff642f;
+    padding: 0.8rem 1.4rem;
+    border: none;
+    text-decoration: none;
+    cursor: pointer;
+    font-family: "Comic Sans MS", cursive;
+    font-size: 1.5rem;
+}
 
-nav a:hover {
+.knap :hover {
     color: #C93A0C;
     transform: translateY(2px);
 }
 
-.hero img {
-    width: 300px;
-    height: 300px;
-    justify-content: center;
-    margin: 2rem;
+
+main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 1rem;
 }
 
 
-
-main{
+h1 {
+    font-size: 2.3rem;
     text-align: center;
-    font-family: "Comic sans MS", cursive;
+    color: #ff642f;
+    font-family: "Comic Sans MS", cursive;
 }
 
 
-main h1{
-    font-size: 3rem;
-    text-transform: capitalize;
+
+h2 {
+    font-size: 1.5rem;
+    font-family: "Comic Sans MS", cursive;
+    color: #ff642f;
 }
 
-p{
+
+
+p {
     text-align: left;
-    font-size: 1.2rem;
-    font-family: "Bodoni 72", sans-serif;
-}
-
-.hero{
-    margin-bottom: 5rem;
+    font-family: "Monaco", monospace;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.5;
 }
 
 
@@ -102,60 +136,94 @@ hr {
 .boks{
     font-weight: bold;
     color: #85460f;
-    padding: 1rem;
+    padding: 0.8rem 1rem;
     font-size: 1.20rem;
-    background-color: #ffab3d;
+    background-color: #FF794D;
     width: 80%;
     border-style: groove;
     border-color: #845024;
     height: 20rem;
-    border-radius: 3rem;
-    margin: 2rem auto;
+    border-radius: 1rem;
+    margin: 1rem auto;
     box-shadow: 0 1.6rem 0.8rem rgba(0, 0, 0, 0.08);
-
 }
+
+
+
 .introduktion{
+    width: calc(100% - 2rem);
+    max-width: 850px;
     background-color: #ffeede;
-    padding: 3rem;
-    border-style: solid;
-    border-color: #845024;
-    margin-top: 5rem;
-    margin-bottom: 5rem;
-    margin-right: 15%;
-    margin-left: 15%;
+    border-radius: 0.5rem;
+    padding: 1.2rem;
+    margin-bottom: 1rem;
 }
 
 .information{
+    width: calc(100% - 2rem);
+    max-width: 850px;
+    margin: 3rem auto;
+    padding: 1.2rem;
     background-color: #ffeede;
-    padding: 3rem;
-    border-style: solid;
-    border-color: #845024;
-    margin-top: 5rem;
-    margin-bottom: 5rem;
-    margin-right: 15%;
-    margin-left: 15%;
-
-}
-.kort{
-    background-color: #ffeede;
-    padding: 3rem;
-    border-style: solid;
-    border-color: #845024;
-    margin-top: 5rem;
-    margin-bottom: 5rem;
-    margin-right: 15%;
-    margin-left: 15%;
+    border-radius: 0.5rem;
 }
 
 
-/* AI kode start */
+.radar-container{
+    width: calc(100% - 2rem);
+    max-width: 850px;
+    margin: 3rem auto;
+    padding: 1.2rem;
+    background-color: #ffeede;
+    border-radius: 0.5rem;
+}
+
+.radar-filtre {
+    display: grid;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+}
+
+@media (min-width: 600px) {
+
+}
+
+
+
+
+label {
+    display: block;
+    margin-bottom: 0.2rem;
+    font-weight: bold;
+}
+
+
+input, select{
+    width: 100%;
+    padding: 0.8rem;
+    font-size: 1rem;
+    border: 1px solid #F0D3B5;
+    border-radius: 0.2rem;
+    background-color: #FFF8F0;
+    margin-bottom: 0.8rem;
+}
+
+
+input:focus, select:focus {
+    outline: none;
+    border: 1px solid #85460f;
+}
+
+
+
+
+/* AI kode start. community.html*/
 .switch {
     position: relative;
     display: inline-block;
     width: 60px;
     height: 34px;
 }
-
 
 .switch input {
     opacity: 0;
@@ -202,28 +270,89 @@ input:checked + .slider:before {
 
 
 
-/* Community.html og bollebasen*/
+/* Community.html */
+@media (min-width: 800px) {
+    .karakter-label {
+        display: grid;
+        gap: 0.8rem;
+        margin: 1rem 0 0.4rem;
+    }
+    .karakter-label input{
+        text-align: center;
+        font-size: 1.2rem;
+        font-weight: bold;
+    }
+    .fejl {
+        margin: 0.4rem 0 0;
+        color: #B3261E;
+        font-size: 0.5rem;
+    }
+    .resultat {
+        display: grid;
+        gap: 0.8rem;
+        margin: 0.7rem 0 1rem;
+    }
 
-h1 {
-    font-size: 2.3rem;
-    text-align: center;
-    color: #ff642f;
-    font-family: "Comic Sans MS", cursive;
+
 }
 
-h2 {
+
+.bmo-logo {
+    width: 50px;
+    height: 50px;
+    display: block;
+}
+
+nav a {
+    display: block;
+    color: #ff642f;
+    padding: 0.8rem 1.4rem;
+    border: none;
+    text-decoration: none;
+    cursor: pointer;
+    font-family: "Comic Sans MS", cursive;
     font-size: 1.5rem;
-    font-family: "Comic Sans MS", cursive;
-    color: #ff642f;
 }
 
-p {
-    text-align: left;
-    font-family: "Monaco", monospace;
-    font-size: 1rem;
-    font-weight: 700;
-    line-height: 1.5;
+nav a :hover {
+    color: #C93A0C;
+    transform: translateY(2px);
 }
+
+
+.karakter-label {
+    display: grid;
+    gap: 0.8rem;
+    margin: 1rem 0;
+}
+
+.karakter-label input {
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.fejl p {
+    margin: 0.4rem 0 0;
+    color: #B3261E;
+    font-size: 0.8rem;
+}
+
+
+.resultat {
+    display: grid;
+    gap: 0.8rem;
+    margin: 0.8rem 0 1rem;
+}
+
+.score-boks {
+    display: grid;
+    gap: 0.8rem;
+    margin: 0.8rem 0 1rem;
+}
+
+
+
 
 .anmeldelser {
     width: calc(100% - 2rem);
@@ -233,6 +362,7 @@ p {
     background-color: #ffeede;
     border-radius: 0.5rem;
 }
+
 
 
 .bmoTal {
@@ -414,4 +544,3 @@ p {
 @media screen and (max-width: 767px) {
 
 }
-
