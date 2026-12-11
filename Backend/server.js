@@ -152,7 +152,92 @@ app.get('/community/anmeldelser', (req, res) => {
 
 
 
+//API endpoints til radar chart (Peter):
+app.get("/bagerier", (req, res) => {
 
+    connection.query(`select bageri_id, bageri_navn
+                      from bageri
+                      order by bageri_navn
+                          ASC`,
+
+        (error, result) => {
+
+            if (error !== null)
+                res.status(500).send(error)
+
+            else
+                res.send(result)
+
+        });
+});
+
+
+app.get('/bagerierDropdown', (req, res) => {
+
+    const bageriID = req.query.bageriID;
+
+    connection.query(`
+        SELECT bolle, ost, smoer, kaffe, soedt
+        FROM Anmeldelser
+        WHERE Bageri_bageri_id = ?
+        `,
+        [bageriID],
+
+        (error, result) => {
+
+            if (error) {
+                console.log(error);
+                res.status(500).send("Database error");
+            } else {
+
+                res.send(result);
+            }
+        });
+});
+
+app.get('/bagerierDropdownCommunity', (req, res) => {
+
+    const bageriID = req.query.bageriID;
+
+    connection.query(`
+        SELECT bolle, ost, smoer, kaffe, soedt
+        FROM aicommunity_anmeldelser
+        WHERE Bageri_bageri_id = ?
+        `,
+        [bageriID],
+        (error, result) => {
+
+            if (error) {
+                console.log(error);
+                res.status(500).send("Database error");
+            } else {
+
+                res.send(result);
+            }
+        });
+});
+
+app.get('/bagerierCommunity', (req, res) => {
+
+    connection.query(`
+                SELECT distinct bageri_navn, bageri_id
+                FROM bageri
+                         INNER JOIN aicommunity_anmeldelser
+                                    ON bageri.bageri_id = aicommunity_anmeldelser.Bageri_bageri_id
+                ORDER by bageri_navn
+        `,
+
+        (error, result) => {
+
+            if (error) {
+                console.log(error);
+                res.status(500).send("Database error");
+            } else {
+
+                res.send(result);
+            }
+        });
+});
 
 
 app.listen(port, () => {
