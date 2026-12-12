@@ -11,15 +11,14 @@
         container.textContent = "";
 
         data.forEach((review) => {
-            const reviewId = review.Anmelder_Anmelder_id || review.aicommunity_anmeldelser_id
             const divBoks = document.createElement("article");
             divBoks.classList.add("review-card");
 
            const titel = document.createElement("h3");
-           titel.textContent = "Review ID: " + reviewId;
+           titel.textContent = "Review ID: " + (review.Anmelder_Anmelder_id || review.aicommunity_anmeldelser_id);
 
            const tekst = document.createElement("p");
-           tekst.textContent = review.kommentar;
+           tekst.textContent = "Kommentar fra brugeren: " + review.kommentar;
 
            const bageri = document.createElement("p");
            bageri.textContent = "Bageri: : " + review.Bageri_bageri_id;
@@ -85,10 +84,21 @@ const reviewTekst = document.getElementById('reviewTekst');
 function visReviews() {
         if (brugerReviewsKnap.checked){
             reviewTekst.textContent = "Vis professionelle reviews";
+            reviewTekst.style.fontWeight = "bold";
+            reviewTekst.style.fontSize = "1.8rem"
             RenderData(brugerReviews);
         }
         else{
             reviewTekst.textContent = "Vis bruger reviews";
+            reviewTekst.style.fontWeight = "bold";
+            reviewTekst.style.fontSize = "1.8rem";
+            reviewTekst.style.padding = "0.5rem";
+            reviewTekst.style.borderStyle = "solid"
+            reviewTekst.style.borderColor = "#ff642f"
+            reviewTekst.style.borderTop = "none"
+            reviewTekst.style.borderLeft = "none"
+            reviewTekst.style.borderRight = "none"
+            reviewTekst.style.borderRadius = "0.5rem"
             RenderData(professionelleReviews);
         }
     }

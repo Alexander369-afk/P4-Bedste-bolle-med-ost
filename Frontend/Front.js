@@ -3,6 +3,9 @@
 fetch("http://localhost:3000/community/anmeldelser")
     .then(response => response.json())
 
+fetch("http://localhost:3000/community/anmeldelser")
+    .then(response => response.json())
+
 //Professionelle anmeldelser
 //Er i brug
 fetch("http://localhost:3000/specialister/bolleReviews")
