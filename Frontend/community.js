@@ -2,6 +2,7 @@
     const brugerReviewsKnap  = document.querySelector(".switch input");
     const container = document.querySelector(".reviews-container");
 
+
     //Oprettelse af tomme arrays til data.
     let professionelleReviews = [];
     let brugerReviews = [];
@@ -83,22 +84,10 @@
 const reviewTekst = document.getElementById('reviewTekst');
 function visReviews() {
         if (brugerReviewsKnap.checked){
-            reviewTekst.textContent = "Vis professionelle reviews";
-            reviewTekst.style.fontWeight = "bold";
-            reviewTekst.style.fontSize = "1.8rem"
             RenderData(brugerReviews);
         }
         else{
             reviewTekst.textContent = "Vis bruger reviews";
-            reviewTekst.style.fontWeight = "bold";
-            reviewTekst.style.fontSize = "1.8rem";
-            reviewTekst.style.padding = "0.5rem";
-            reviewTekst.style.borderStyle = "solid"
-            reviewTekst.style.borderColor = "#ff642f"
-            reviewTekst.style.borderTop = "none"
-            reviewTekst.style.borderLeft = "none"
-            reviewTekst.style.borderRight = "none"
-            reviewTekst.style.borderRadius = "0.5rem"
             RenderData(professionelleReviews);
         }
     }
@@ -126,7 +115,51 @@ function visReviews() {
 //Kalder funktionen
     hentData();
 
+//En oversigt over hvert bageri
+const bageriKontainer = document.querySelector(".bageri-container");
 
+let bageriOversigt = [];
+let bageriAIoversigt = [];
+
+    function RenderData1(data1) {
+    bageriKontainer.textContent = "";
+
+    data1.forEach((bageriReview) => {
+        const divBoks1 = document.createElement("div");
+        divBoks1.classList.add("bageri-kort");
+
+        const bageriId = document.createElement("p");
+        bageriId.textContent = "Bageri id: " + (bageriReview.bageri_id || bageriReview.Bageri_bageri_id);
+
+        const bageri = document.createElement("p");
+        bageri.textContent = "Bageri: " + bageriReview.bageri_navn;
+
+        const samletScore = document.createElement("p");
+        samletScore.textContent = "Samlet Score: " + bageriReview.bmo_score;
+
+        divBoks1.appendChild(bageriId);
+        divBoks1.appendChild(bageri);
+        divBoks1.appendChild(samletScore);
+        bageriKontainer.appendChild(divBoks1);
+    })}
+
+
+
+    async function hentBageriData() {
+    const bageriResponse = await fetch("http://localhost:3000/bagerier");
+    bageriOversigt = await bageriResponse.json();
+        RenderData1(bageriOversigt, bageriAIoversigt);
+
+        const bageriAIcommunityResponse = await fetch("http://localhost:3000/community/anmeldelser");
+    bageriAIoversigt = await bageriAIcommunityResponse.json();
+        console.log("Bageri oversigt", bageriOversigt [0]);
+        console.log("BageriAIoversigt", bageriAIoversigt [0])
+
+    }
+hentBageriData();
+
+
+//bollebasen
     const labels = {
         bolle: document.getElementById('bolle'),
         ost: document.getElementById('ost'),

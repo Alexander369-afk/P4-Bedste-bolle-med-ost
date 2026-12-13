@@ -141,7 +141,7 @@ app.post('/community/opret/anmeldelser', (req, res) =>{
 });
 
 
-app.get('/community/medlemmer', (req, res) => {
+app.get('/community/anmeldelser', (req, res) => {
     connection.query(
         `SELECT * FROM aicommunity_anmeldelser`, (error, results) => {
             res.send(results)

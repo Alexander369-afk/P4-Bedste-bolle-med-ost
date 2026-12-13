@@ -13,6 +13,7 @@ body{
     padding: 0;
     background-color: #FFF8F0;
     color: #845024;
+    font-family: "Comic Sans MS";
 }
 
 img {
@@ -94,12 +95,6 @@ a:hover {
 }
 
 
-main {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 1rem;
-}
-
 h1 {
     font-size: 2.3rem;
     text-align: center;
@@ -151,16 +146,16 @@ hr {
 
 .introduktion{
     width: calc(100% - 2rem);
-    max-width: 850px;
+    max-width: 53.125rem;
     border-radius: 0.5rem;
     background-color: #ffeede;
     padding: 1.2rem;
-    margin-bottom: 1rem;
+    margin: 3rem auto;
 }
 
 .information{
     width: calc(100% - 2rem);
-    max-width: 850px;
+    max-width: 53.125rem;
     margin: 3rem auto;
     padding: 1.2rem;
     background-color: #ffeede;
@@ -170,7 +165,7 @@ hr {
 
 .radar-container{
     width: calc(100% - 2rem);
-    max-width: 850px;
+    max-width: 53.125rem;
     margin: 3rem auto;
     padding: 1.2rem;
     background-color: #ffeede;
@@ -208,18 +203,14 @@ input, select{
 }
 
 
+
 input:focus, select:focus {
     outline: none;
     border: 1px solid #85460f;
 }
 
 
-.bodyCommunity{
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
 
-}
 
 /* AI kode start. community.html*/
 .switch {
@@ -341,11 +332,12 @@ nav a :hover {
 
 .anmeldelser {
     width: calc(100% - 2rem);
-    max-width: 850px;
+    max-width: 53.125rem;
     margin: 3rem auto;
     padding: 1.2rem;
     background-color: #ffeede;
     border-radius: 0.5rem;
+
 }
 
 
@@ -528,7 +520,60 @@ nav a :hover {
     background-color: #ffeede;
 }
 
+.bodyCommunity{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
 
+.C-boks1 {
+    width: calc(100% - 2rem);
+    max-width: 53.125rem;
+    margin: 3rem auto;
+    padding: 1.2rem;
+    background-color: #ffeede;
+    border-radius: 0.5rem;
+}
+
+.C-boks2{
+    width: calc(100% - 2rem);
+    max-width: 53.125rem;
+    margin: 3rem auto;
+    padding: 1.2rem;
+    background-color: #ffeede;
+    border-radius: 0.5rem;
+}
+
+.C-boks3{
+    width: calc(100% - 2rem);
+    max-width: 53.125rem;
+    margin: 3rem auto;
+    padding: 1.2rem;
+    background-color: #ffeede;
+    border-radius: 0.5rem;
+}
+
+.bageri-kort{
+    color: #845024;
+    padding: 2rem;
+    background-color: #FFF8F0;
+    border: none;
+    border-radius: 1rem;
+    margin: 4rem;
+}
+
+.bageri-kort p {
+    font-size: 1.2rem;
+}
+
+.review-card{
+    color: #845024;
+    padding: 2rem;
+    background-color: #FFF8F0;
+    border: none;
+    border-radius: 1rem;
+    margin: 4rem;
+}
 
 @media screen and (max-width: 767px) {
 
