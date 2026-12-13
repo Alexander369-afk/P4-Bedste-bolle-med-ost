@@ -575,6 +575,11 @@ nav a :hover {
     margin: 4rem;
 }
 
+#reviewTekst{
+    font-weight: bold;
+    font-size: 1.4rem;
+}
+
 @media screen and (max-width: 767px) {
 
 }

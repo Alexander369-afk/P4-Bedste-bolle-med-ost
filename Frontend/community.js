@@ -16,66 +16,110 @@
             divBoks.classList.add("review-card");
 
            const titel = document.createElement("h3");
-           titel.textContent = "Review ID: " + (review.Anmelder_Anmelder_id || review.aicommunity_anmeldelser_id);
+           titel.textContent = "Review navn: " + (review.anmelder_navn || review.aicommunity_anmelder_navn);
 
-           const tekst = document.createElement("p");
-           tekst.textContent = "Kommentar fra brugeren: " + review.kommentar;
+           if(review.anmelder_navn || review.aicommunity_anmelder_navn !== undefined){
+               divBoks.appendChild(titel);
+           }
 
            const bageri = document.createElement("p");
-           bageri.textContent = "Bageri: : " + review.Bageri_bageri_id;
+           bageri.textContent = "Bageri: : " + review.bageri_navn;
+
+           if(review.bageri_navn !== undefined){
+               divBoks.appendChild(bageri);
+           }
 
            const prisBmo = document.createElement("p");
            prisBmo.textContent = "Pris på bmo: " + review.pris_bmo;
 
+           if(review.pris_bmo !== undefined){
+               divBoks.appendChild(prisBmo);
+           }
+
            const ostType = document.createElement("p");
            ostType.textContent = "Oste type: " + review.oste_type;
+
+           if(review.oste_type !== undefined && review.oste_type !== "Ukendt"){
+               divBoks.appendChild(ostType);
+           }
 
            const bmoScore = document.createElement("p");
             bmoScore.textContent = "BMO Score: " + review.bmoScore;
 
+            if(review.bmoScore !== undefined){
+                divBoks.appendChild(bmoScore)
+            }
+
            const kitScore = document.createElement("p");
             kitScore.textContent = "Kit Score: " + review.kitScore;
+
+            if(review.kitScore !== undefined){
+                divBoks.appendChild(kitScore)
+            }
 
            const smoer = document.createElement("p");
             smoer.textContent = "Smør Score: " + review.smoer;
 
+            if(review.smoer !== undefined){
+                divBoks.appendChild(smoer)
+            }
+
            const bolle = document.createElement("p");
            bolle.textContent = "Bolle Score: " + review.bolle;
+
+           if(review.bolle !== undefined){
+               divBoks.appendChild(bolle)
+           }
 
            const ost = document.createElement("p");
            ost.textContent = "Ost score: " + review.oste;
 
+           if(review.oste !== undefined){
+               divBoks.appendChild(ost)
+           }
+
            const kaffe = document.createElement("p");
            kaffe.textContent = "Kaffe Score: " + review.kaffe;
+
+           if(review.kaffe !== undefined){
+               divBoks.appendChild(kaffe)
+           }
 
            const soedt = document.createElement("p");
            soedt.textContent = "Sødt Score: " + review.soedt;
 
+           if(review.soedt !== undefined){
+               divBoks.appendChild(soedt)
+           }
+
            const prisKit = document.createElement("p");
             prisKit.textContent = "Prisen på kit'en: " + review.prisKit;
 
-           const besoegsdato = document.createElement("p");
+            if(review.prisKit !== undefined){
+                divBoks.appendChild(prisKit)
+            }
+
+            const tekst = document.createElement("p");
+            tekst.textContent = "Kommentar fra brugeren: " + review.kommentar;
+
+            if(review.kommentar !== undefined){
+                divBoks.appendChild(tekst);
+            }
+
+
+            const besoegsdato = document.createElement("p");
            besoegsdato.textContent = "Besøgsdato: " + review.besoegsdato;
 
+           if(review.besoegsdato !== undefined){
+               divBoks.appendChild(besoegsdato)
+           }
+
            const link = document.createElement("p");
-            link.textContent = "Link: " + review.link;
+            link.textContent = "Instagram: " + review.link;
 
-
-            divBoks.appendChild(titel);
-            divBoks.appendChild(tekst);
-            divBoks.appendChild(bageri);
-            divBoks.appendChild(prisBmo);
-            divBoks.appendChild(ostType);
-            divBoks.appendChild(bmoScore);
-            divBoks.appendChild(kitScore);
-            divBoks.appendChild(smoer);
-            divBoks.appendChild(bolle);
-            divBoks.appendChild(ost);
-            divBoks.appendChild(kaffe);
-            divBoks.appendChild(soedt);
-            divBoks.appendChild(prisKit);
-            divBoks.appendChild(besoegsdato);
-            divBoks.appendChild(link);
+            if(review.link !== undefined) {
+                divBoks.appendChild(link)
+            }
             container.appendChild(divBoks);
         });
     }
@@ -84,6 +128,7 @@
 const reviewTekst = document.getElementById('reviewTekst');
 function visReviews() {
         if (brugerReviewsKnap.checked){
+            reviewTekst.textContent = "Vis professionelle reviews"
             RenderData(brugerReviews);
         }
         else{
@@ -101,11 +146,11 @@ function visReviews() {
 //Hent data fra backend-serveren (hentData)
     async function hentData() {
         //Rådata fra serveren omdannes til JavaScript-arrays og gemmes i variablerne fra de tomme arrays.
-        const responseProfessionelle = await fetch("http://localhost:3000/specialister/bolleReviews");
+        const responseProfessionelle = await fetch("http://localhost:3000/anmelder/professionel/reviews/");
         professionelleReviews = await responseProfessionelle.json();
         console.log("Professionelle:", professionelleReviews[0]);
 
-        const responseBruger = await fetch("http://localhost:3000/community/anmeldelser")
+        const responseBruger = await fetch("http://localhost:3000/community/anmeldere/info")
         brugerReviews = await responseBruger.json();
         console.log("Brugere:", brugerReviews[0]);
 

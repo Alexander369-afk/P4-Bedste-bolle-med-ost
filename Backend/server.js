@@ -151,10 +151,12 @@ app.get('/community/anmeldelser', (req, res) => {
 
 app.get('/community/anmeldere/info', (req, res) =>{
     connection.query(
-        `SELECT aicommunity_anmelder_id FROM aicommunity_anmeldelser
+        `SELECT aicommunity_anmelder_navn, bageri_navn, pris_bmo, oste_type, bmo_score, kit_score, smoer, bolle, ost, kaffe, soedt, pris_kit, kommentar
+         FROM aicommunity_anmeldelser
         JOIN aicommunity_anmelder
-        ON aicommunity_anmeldelser.aicommunity_anmelder_id = aicommunity_anmelder.aicommunity_anmelder_id
-        WHERE aicommunity_anmeldelser.aicommunity_anmelder_id`,
+        ON aicommunity_anmeldelser.aicommunity_anmeldelser_id = aicommunity_anmelder.aicommunity_anmelder_id
+        Join bageri
+        ON aicommunity_anmeldelser.Bageri_bageri_id = bageri.bageri_id`,
         (error, results) => {
         res.send(results)
     });
@@ -165,6 +167,36 @@ app.get('/community/anmelder/', (req, res) =>{
         res.send(results)
     });
 })
+
+app.get('/anmelder/professionel/reviews/', (req, res) => {
+    connection.query(
+        `Select  
+        anmelder_navn, 
+        bageri_navn, 
+        by_navn,
+        pris_bmo, 
+        oste_type, 
+        bmo_score, 
+        kit_score, 
+        smoer, 
+        bolle, 
+        ost, 
+        kaffe, 
+        soedt, 
+        pris_kit, 
+        besoegsdato, 
+        is_newest,
+        link
+    From anmeldelser
+    JOIN anmelder
+    ON anmeldelser.Anmelder_Anmelder_id = anmelder.anmelder_id
+    Join bageri
+    ON anmeldelser.Bageri_bageri_id = bageri.bageri_id
+         where is_newest
+         order by is_newest asc`, (error, results) =>{
+            res.send(results)
+        });
+});
 
 
 
