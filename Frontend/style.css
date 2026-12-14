@@ -178,12 +178,6 @@ hr {
     margin-bottom: 1rem;
 }
 
-@media (min-width: 600px) {
-
-}
-
-
-
 
 label {
     display: block;
@@ -266,36 +260,6 @@ input:checked + .slider:before {
 
 
 /* Community.html */
-@media (min-width: 800px) {
-    .karakter-label {
-        display: grid;
-        gap: 0.8rem;
-        margin: 1rem 0 0.4rem;
-    }
-    .karakter-label input{
-        text-align: center;
-        font-size: 1.2rem;
-        font-weight: bold;
-    }
-    .fejl {
-        margin: 0.4rem 0 0;
-        color: #B3261E;
-        font-size: 0.5rem;
-    }
-    .resultat {
-        display: grid;
-        gap: 0.8rem;
-        margin: 0.7rem 0 1rem;
-    }
-}
-
-
-nav a :hover {
-    color: #C93A0C;
-    transform: translateY(2px);
-}
-
-
 .karakter-label {
     display: grid;
     gap: 0.8rem;
@@ -565,7 +529,11 @@ nav a :hover {
 .bageri-kort p {
     font-size: 1.2rem;
 }
-
+.reviews-container{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    flex-wrap: nowrap;
+}
 .review-card{
     color: #845024;
     padding: 2rem;
@@ -612,6 +580,78 @@ nav a :hover {
 
 /* Responsivt design til mobilvisning. */
 @media screen and (max-width: 767px) {
+    h1 { font-size: 1.8rem;
+    }
+
+    h2 { font-size: 1.3rem;
+    }
+
+    .hero-header { padding: 1rem;
+    }
+
+    .hero-header img { width: 4rem; height: 4rem;
+    }
+
+    nav { justify-content: center;
+    }
+
+    nav a { font-size: 1.1rem; padding: 0.3rem 0.8rem;
+    }
+
+    .knap { font-size: 1.1rem; padding: 0.6rem 1rem;
+    }
+
+    .introduktion,
+    .information,
+    .radar-container,
+    .anmeldelser,
+    .C-boks1,
+    .C-boks2,
+    .C-boks3 {
+        margin: 1.5rem auto;
+        padding: 1rem;
+    }
+    .reviews-container {
+        grid-template-columns: 1fr;
+    }
+    .review-card,
+    .bageri-kort {
+        margin: 1rem 0;
+        padding: 1.2rem;
+    }
+
+    #reviewTekst {
+        font-size: 1.1rem;
+    }
+
+    .bageri-kort p {
+        font-size: 1rem;
+    }
+
+    .tabs {
+        gap: 0.4rem;
+    }
+
+    .tab {
+        padding: 0.5rem 0.6rem; font-size: 1rem;
+    }
+
+    .tal {
+        font-size: 2rem;
+    }
+    .bmoFormel {
+        padding: 1rem;
+    }
+    .beregning-dropdown summary{
+        font-size: 1rem;
+    }
+
+    .bmoRadarBox {
+        width: 100%;
+        max-width: 100%;
+        height: 300px;
+        flex:auto;
+    }
 
     .community-layout {
         flex-direction: column;
@@ -622,8 +662,24 @@ nav a :hover {
         flex: auto;
     }
 
-    .bmoRadarBox {
-        width: 100%;
-        flex: auto;
+    .karakter-label {
+        display: grid;
+        gap: 0.8rem;
+        margin: 1rem 0 0.4rem;
+    }
+    .karakter-label input{
+        text-align: center;
+        font-size: 1.2rem;
+        font-weight: bold;
+    }
+    .fejl {
+        margin: 0.4rem 0 0;
+        color: #B3261E;
+        font-size: 0.5rem;
+    }
+    .resultat {
+        display: grid;
+        gap: 0.8rem;
+        margin: 0.7rem 0 1rem;
     }
 }

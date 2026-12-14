@@ -1,5 +1,5 @@
 //Anmeldelser
-//Find HTML-elementerne (DOM-referencer)
+//Find HTML-elementerne (DOM-referencer/manipultaion)
     const brugerReviewsKnap  = document.querySelector(".switch input");
     const container = document.querySelector(".reviews-container");
 
@@ -8,7 +8,7 @@
     let professionelleReviews = [];
     let brugerReviews = [];
 
-//Viser dataen på siden.
+//Viser dataen på siden. Men kun hvis det opfylder if-statementet (ellers ser det dumt ud på hjemmesiden)
     function RenderData(data) {
         container.textContent = "";
 
@@ -109,14 +109,18 @@
 
 
             const besoegsdato = document.createElement("p");
-           besoegsdato.textContent = "Besøgsdato: " + review.besoegsdato;
+           besoegsdato.textContent = "Besøgsdato: " + review.besoegsdato?.split('T')[0];
 
            if(review.besoegsdato !== undefined){
                divBoks.appendChild(besoegsdato)
            }
 
-           const link = document.createElement("p");
-            link.textContent = "Instagram: " + review.link;
+           //Laver instagram til et link, som åbner i et nyt vindue, og ikke det samme.
+            //Linket gjorde boksen for stor, til at der kunne være 2 bokse ved siden af hinanden.
+           const link = document.createElement("a");
+            link.textContent = "Instagram: ";
+            link.href = review.link;
+            link.target = "_blank";
 
             if(review.link !== undefined) {
                 divBoks.appendChild(link)
@@ -125,7 +129,7 @@
         });
     }
 
-//Definér funktionen der vælger visning (visReviews)
+//Definére funktionen, der vælger visning af professionelle og bruger reviews, plus teksten til(visReviews)
 const reviewTekst = document.getElementById('reviewTekst');
 function visReviews() {
         if (brugerReviewsKnap.checked){
@@ -144,7 +148,7 @@ function visReviews() {
         visReviews()
     });
 
-//Hent data fra backend-serveren (hentData)
+//Fetcher data fra backend serveren (hentData)
     async function hentData() {
         //Rådata fra serveren omdannes til JavaScript-arrays og gemmes i variablerne fra de tomme arrays.
         const responseProfessionelle = await fetch("http://localhost:3000/anmelder/professionel/reviews/");
