@@ -1,3 +1,4 @@
+//Anmeldelser
 //Find HTML-elementerne (DOM-referencer)
     const brugerReviewsKnap  = document.querySelector(".switch input");
     const container = document.querySelector(".reviews-container");
@@ -160,6 +161,7 @@ function visReviews() {
 //Kalder funktionen
     hentData();
 
+//Bageri
 //En oversigt over hvert bageri
 const bageriKontainer = document.querySelector(".bageri-container");
 
