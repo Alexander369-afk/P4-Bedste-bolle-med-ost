@@ -8,114 +8,137 @@
 </head>
 <body>
 
-    <header class="main-header">
-        <div class="nav-Header">
-            <a class="bmo-logo" href="forside.html">
-                <img src="../Assecories/logo/logo_2.png" alt="BMO logo">
-            </a>
-            <nav>
-                <a href="forside.html">Forside</a>
-                <a href="bollebasen.html">Bollebasen</a>
-                <a href="community.html">Community</a>
-                <hr>
-            </nav>
-        </div>
-    </header>
+<header class="main-header">
+    <div class="nav-Header">
+        <a class="bmo-logo" href="forside.html">
+            <img src="../Assecories/logo/logo_2.png" alt="BMO logo">
+        </a>
+        <nav>
+            <a href="forside.html">Forside</a>
+            <a href="bollebasen.html">Bollebasen</a>
+            <a href="community.html">Community</a>
+            <hr>
+        </nav>
+    </div>
+</header>
 
-    <main class="bodyCommunity">
-<div class="C-boks1">
+<main class="bodyCommunity">
+
+    <div class="C-boks1">
+
         <section class="container">
-            <h1>Skriv din BMO anmedelse</h1>
-            <p>Giv karakterer fra 1 til 6. dine scorer bliver udregnet automatisk.</p>
+            <h1>Skriv din BMO anmeldelse</h1>
+            <p>Giv karakterer fra 1 til 6. Dine scorer bliver udregnet automatisk.</p>
+        </section>
 
+        <div class="community-layout">
+
+            <div class="bageriDropdown">
+
+                <form class="bageri" id="anmeldelseForm">
+
+                    <label for="bagerier">Vælg besøgte bageri</label>
+                    <select id="bagerier" name="bageri_id" required>
+                        <option value="">Vælg et bageri</option>
+                    </select>
+
+                    <div class="karakter-label">
+
+                        <div>
+                            <label for="bolle">Bolle</label>
+                            <input type="number" id="bolle" min="1" max="6" step="0.5" inputmode="decimal">
+                        </div>
+
+                        <div>
+                            <label for="ost">Ost</label>
+                            <input type="number" id="ost" min="1" max="6" step="0.5" inputmode="decimal">
+                        </div>
+
+                        <div>
+                            <label for="smoer">Smør</label>
+                            <input type="number" id="smoer" min="1" max="6" step="0.5" inputmode="decimal">
+                        </div>
+
+                        <div>
+                            <label for="kaffe">Kaffe</label>
+                            <input type="number" id="kaffe" min="1" max="6" step="0.5" inputmode="decimal">
+                        </div>
+
+                        <div>
+                            <label for="soedt">Sødt</label>
+                            <input type="number" id="soedt" min="1" max="6" step="0.5" inputmode="decimal">
+                        </div>
+
+                    </div>
+
+                    <p class="fejl" id="fejlTekst" role="alert"></p>
+
+                    <section class="resultat">
+
+                        <div class="bmo-resultat">
+                            <div class="score-boks" id="bmoBoks">
+                                <span class="score-tal" id="bmoResultat">-</span>
+                                <span class="score-info" id="bmoInfo">Udfyld bolle, ost, smør.</span>
+                            </div>
+                        </div>
+
+                        <div class="kit-resultat">
+                            <div class="score-boks" id="kitBoks">
+                                <span class="score-tal" id="kitResultat">-</span>
+                                <span class="score-info" id="kitInfo">Udfyld alle fem karakterer.</span>
+                            </div>
+                        </div>
+
+                    </section>
+
+                </form>
+
+            </div>
+
+
+            <div class="bmoRadarBox">
+                <canvas id="brugerBMO"></canvas>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="C-boks2">
+
+        <section class="anmeldelsesSektion">
+            <h1>Anmeldelser</h1>
+            <h2>Vores egne anmeldelser, og communitys anmeldelser</h2>
+
+            <label class="switch">
+                <input type="checkbox">
+                <span class="slider"></span>
+            </label>
+
+            <span id="reviewTekst">Vis bruger reviews</span>
+
+            <article class="reviews-container">
+            </article>
 
         </section>
 
-
-
-
-    <div class="bageriDropdown">
-
-        <form class="bageri" id="anmeldelseForm">
-            <label for="bagerier">Vælg besøgte bageri</label>
-            <select id="bagerier" name="bageri_id" required>
-                <option value="">vælg et bageri</option>
-            </select>
-
-
-        <div class="karakter-label">
-                <div>
-                    <label for="bolle">Bolle</label>
-                    <input type="number" id="bolle" min="1" max="6" step="0.5" inputmode="decimal">
-                </div>
-                <div>
-                    <label for="ost">Ost</label>
-                    <input type="number" id="ost" min="1" max="6" step="0.5" inputmode="decimal">
-                </div>
-
-                <div>
-                    <label for="smoer">Smør</label>
-                    <input type="number" id="smoer" min="1" max="6" step="0.5" inputmode="decimal">
-                </div>
-
-                <div>
-                    <label for="kaffe">Kaffe</label>
-                    <input type="number" id="kaffe" min="1" max="6" step="0.5" inputmode="decimal">
-                </div>
-
-                <div>
-                    <label for="soedt">Sødt</label>
-                    <input type="number" id="soedt" min="1" max="6" step="0.5" inputmode="decimal">
-                </div>
-            </div>
-            <p class="fejl" id="fejlTekst" role="alert"></p>
-
-
-            <section class="resultat">
-
-        <div class="bmo-resultat">
-            <div class="score-boks" id="bmoBoks">
-                <span class="score-tal" id="bmoResultat">-</span>
-                <span class="score-info" id="bmoInfo">Udfyld bolle, ost, smør.</span>
-            </div>
-        </div>
-
-        <div class="kit-resultat">
-            <div class="score-boks" id="kitBoks">
-                <span class="score-tal" id="kitResultat">-</span>
-                <span class="score-info" id="kitInfo">Udfyld alle fem karakterer.</span>
-            </div>
-        </div>
-            </section>
-    </form>
     </div>
-</div>
 
-        <div class="C-boks2">
-    <section class="anmeldelsesSektion">
-        <h1>Anmeldelser</h1>
-        <h2>Vores egne anmeldelser, og communitys anmeldelser</h2>
-    <label class="switch">
-        <input type="checkbox">
-        <span class="slider"></span>
-    </label>
-        <span id="reviewTekst">Vis bruger reviews</span>
-    <article class="reviews-container">
-    </article>
-    </section>
-        </div>
+    <div class="C-boks3">
 
-        <div class="C-boks3">
-            <section>
-            <h1 id="bageriTekst"> Bageri</h1>
-        <div class="bageri-container">
-        </div>
-    </section>
-        </div>
+        <section>
+            <h1 id="bageriTekst">Bageri</h1>
 
+            <div class="bageri-container">
+            </div>
+        </section>
 
+    </div>
 
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="community.js"></script>
-    </main>
+
 </body>
 </html>

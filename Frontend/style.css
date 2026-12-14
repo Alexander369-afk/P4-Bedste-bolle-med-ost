@@ -580,6 +580,50 @@ nav a :hover {
     font-size: 1.4rem;
 }
 
+/* Community - Radar chart */
+
+/* Placering af inputfelter og radar chart ved siden af hinanden. */
+.community-layout {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    width: 100%;
+}
+
+/* Bestemmer størrelsen på vores formular. */
+.bageriDropdown {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Bestemmer størrelsen og placeringen af vores radar chart. */
+.bmoRadarBox {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    max-width: 450px;
+    height: 350px;
+    position: relative;
+}
+
+/* Responsivt design til mobilvisning. */
 @media screen and (max-width: 767px) {
 
+    .community-layout {
+        flex-direction: column;
+    }
+
+    .bageriDropdown {
+        width: 100%;
+        flex: auto;
+    }
+
+    .bmoRadarBox {
+        width: 100%;
+        flex: auto;
+    }
 }

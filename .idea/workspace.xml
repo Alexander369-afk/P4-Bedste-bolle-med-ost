@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
   <component name="ChangeListManager">
-    <list default="true" id="a9a69e45-5f88-4642-8f4d-ae6af19d1131" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/community.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/grafer.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Frontend/forside.html" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/forside.html" afterDir="false" />
+    <list default="true" id="a9a69e45-5f88-4642-8f4d-ae6af19d1131" name="Changes" comment="mine tilføjelser">
+      <change beforePath="$PROJECT_DIR$/Frontend/community.html" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/community.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Frontend/community.js" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/community.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Frontend/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/Frontend/style.css" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -37,6 +38,9 @@
   "keyToString": {
     "DefaultHtmlFileTemplate": "HTML File",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Node.js.Backend.js.executor": "Run",
+    "Node.js.chart.js.executor": "Run",
+    "Node.js.server.js.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
@@ -47,8 +51,10 @@
     "list.type.of.created.stylesheet": "CSS",
     "node.js.detected.package.jshint": "true",
     "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "preferences.keymap"
+    "settings.editor.selected.configurable": "preferences.keymap",
+    "ts.external.directory.path": "/Applications/WebStorm.app/Contents/plugins/javascript-plugin/jsLanguageServicesImpl/external"
   }
 }]]></component>
   <component name="SharedIndexes">
@@ -73,5 +79,9 @@
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="mine tilføjelser" />
+    <option name="LAST_COMMIT_MESSAGE" value="mine tilføjelser" />
   </component>
 </project>

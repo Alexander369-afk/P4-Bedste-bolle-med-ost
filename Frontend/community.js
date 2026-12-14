@@ -193,6 +193,23 @@ let bageriAIoversigt = [];
     async function hentBageriData() {
     const bageriResponse = await fetch("http://localhost:3000/bagerier");
     bageriOversigt = await bageriResponse.json();
+        // Vi finder vores dropdown-menu i HTML.
+        const bageriDropdown = document.getElementById("bagerier");
+
+// Vi gennemgår alle bagerier fra vores database.
+        bageriOversigt.forEach(bageri => {
+
+            // Vi opretter et option-element til hvert bageri.
+            const option = document.createElement("option");
+
+            // Vi viser bageriets navn og gemmer dets ID.
+            option.textContent = bageri.bageri_navn;
+            option.value = bageri.bageri_id;
+
+            // Vi tilføjer bageriet til vores dropdown-menu.
+            bageriDropdown.appendChild(option);
+        });
+
         RenderData1(bageriOversigt, bageriAIoversigt);
 
         const bageriAIcommunityResponse = await fetch("http://localhost:3000/community/anmeldelser");
@@ -226,14 +243,14 @@ hentBageriData();
     function beregnKit(bolle, ost, soedt, smoer, kaffe) {
         const alle = [bolle, ost, soedt, smoer, kaffe];
         const gennemsnit = (3 * bolle + 2 * ost + 2 * soedt + 1 * smoer + 1 * kaffe) / 9;
-        const strafpoint = (Math.max(...alle- Math.min(...alle))) / 18;
+        const strafpoint = (Math.max(...alle) - Math.min(...alle)) / 18;
         return { score: rund(gennemsnit - strafpoint), gennemsnit, strafpoint };
     }
 
 
     function laes(label) {
         if (label.value.trim() === "") return null;
-        const value = Number(label.value.replace('.',','));
+        const value = Number(label.value);
         return Number.isFinite(value) && value >= 1 && value <= 6 ? value : NaN;
     }
 
@@ -250,6 +267,16 @@ hentBageriData();
             if (forkert) ugyldig = true;
         }
 
+// Vi overfører brugerens karakterer til vores radar chart.
+// Rækkefølgen svarer til vores labels i Chart.js.
+        bmoChart.data.datasets[0].data[0] = value.bolle;
+        bmoChart.data.datasets[0].data[1] = value.smoer;
+        bmoChart.data.datasets[0].data[2] = value.ost;
+        bmoChart.data.datasets[0].data[3] = value.kaffe;
+        bmoChart.data.datasets[0].data[4] = value.soedt;
+
+// Vi opdaterer chartet med de nye karakterer.
+        bmoChart.update();
 
         const bmoKlar = [value.bolle, value.ost, value.smoer].every(x => x !== null && !Number.isNaN(x));
         if(bmoKlar) {
@@ -282,10 +309,70 @@ hentBageriData();
         document.getElementById(type + 'Boks').classList.remove('klar');
     }
 
-    Object.values(labels).forEach(f => f.addEventListener('input', opdater));
-    document.getElementById('anmeldForm').addEventListener('submit', e => e.preventDefault());
-    opdater();
+// Vi finder vores canvas-element i HTML.
+const brugerBMO = document.querySelector("#brugerBMO");
 
+// Vi opretter vores radar chart.
+const bmoChart = new Chart(brugerBMO, {
+
+    // Vi vælger radar som vores chart-type.
+    type: "radar",
+
+    data: {
+
+        // Vi definerer de fem kategorier, vi vil visualisere.
+        labels: ["Bolle", "Smør", "Ost", "Kaffe", "Sødt"],
+
+        datasets: [{
+
+            // Vi giver vores datasæt et navn.
+            label: "Din BMO-anmeldelse",
+
+            // Startværdier, inden brugeren indtaster karakterer.
+            data: [0, 0, 0, 0, 0],
+
+            // Vi definerer farven på området inde i vores chart.
+            backgroundColor: "rgba(230, 126, 34, 0.2)",
+
+            // Vi definerer farven og tykkelsen på vores kant.
+            borderColor: "rgb(230, 126, 34)",
+            borderWidth: 2
+        }]
+    },
+
+    // Vi definerer indstillingerne for vores chart.
+    options: {
+
+        // Chartet tilpasser sig størrelsen på vores CSS-container.
+        responsive: true,
+        maintainAspectRatio: false,
+
+        scales: {
+
+            // r refererer til vores radiale skala.
+            r: {
+
+                // Vi definerer vores skala fra 0-7.
+                min: 0,
+                max: 7,
+
+                // Vi viser skalaen med intervaller på 1.
+                ticks: {
+                    stepSize: 1
+                }
+            }
+        }
+    }
+});
+
+// Vi lytter efter ændringer i brugerens inputfelter.
+Object.values(labels).forEach(f => f.addEventListener('input', opdater));
+
+// Vi forhindrer formularen i at genindlæse hjemmesiden.
+document.getElementById('anmeldelseForm').addEventListener('submit', e => e.preventDefault());
+
+// Vi kalder først opdater(), efter vores chart er oprettet.
+opdater();
 
 
 
