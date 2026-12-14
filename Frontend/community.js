@@ -40,21 +40,21 @@
            const ostType = document.createElement("p");
            ostType.textContent = "Oste type: " + review.oste_type;
 
-           if(review.oste_type !== undefined && review.oste_type !== "Ukendt"){
+           if(review.oste_type !== undefined && review.ost !== "Ukendt"){
                divBoks.appendChild(ostType);
            }
 
            const bmoScore = document.createElement("p");
-            bmoScore.textContent = "BMO Score: " + review.bmoScore;
+            bmoScore.textContent = "BMO Score: " + review.bmo_score;
 
-            if(review.bmoScore !== undefined){
+            if(review.bmo_score !== undefined){
                 divBoks.appendChild(bmoScore)
             }
 
            const kitScore = document.createElement("p");
-            kitScore.textContent = "Kit Score: " + review.kitScore;
+            kitScore.textContent = "Kit Score: " + review.kit_score;
 
-            if(review.kitScore !== undefined){
+            if(review.kit_score !== undefined){
                 divBoks.appendChild(kitScore)
             }
 
@@ -73,9 +73,9 @@
            }
 
            const ost = document.createElement("p");
-           ost.textContent = "Ost score: " + review.oste;
+           ost.textContent = "Ost score: " + review.ost;
 
-           if(review.oste !== undefined){
+           if(review.ost !== undefined){
                divBoks.appendChild(ost)
            }
 
@@ -94,9 +94,9 @@
            }
 
            const prisKit = document.createElement("p");
-            prisKit.textContent = "Prisen på kit'en: " + review.prisKit;
+            prisKit.textContent = "Prisen på kit'en: " + review.pris_kit;
 
-            if(review.prisKit !== undefined){
+            if(review.pris_kit !== undefined){
                 divBoks.appendChild(prisKit)
             }
 
@@ -155,9 +155,14 @@ function visReviews() {
         professionelleReviews = await responseProfessionelle.json();
         console.log("Professionelle:", professionelleReviews[0]);
 
-        const responseBruger = await fetch("http://localhost:3000/community/anmeldere/info")
+        const responseBruger = await fetch("http://localhost:3000/community/anmeldelser");
+
+        if(!responseBruger.ok){
+            throw new Error('Kunne ikke hente community-anmeldelser."');
+        }
+
         brugerReviews = await responseBruger.json();
-        console.log("Brugere:", brugerReviews[0]);
+        console.log("Community-anmeldelser:", brugerReviews[0]);
 
         //Kalder funktionen "visReviews", så brugeren ser de professionelle anmeldelser som standard.
         visReviews();
@@ -371,14 +376,115 @@ const bmoChart = new Chart(brugerBMO, {
     }
 });
 
+
 // Vi lytter efter ændringer i brugerens inputfelter.
 Object.values(labels).forEach(f => f.addEventListener('input', opdater));
 
 // Vi forhindrer formularen i at genindlæse hjemmesiden.
-document.getElementById('anmeldelseForm').addEventListener('submit', e => e.preventDefault());
+document.getElementById('anmeldelseForm').addEventListener('submit', async e => {
+    e.preventDefault();
 
-// Vi kalder først opdater(), efter vores chart er oprettet.
-opdater();
+
+const form = document.getElementById('anmeldelseForm');
+const besked = document.getElementById('beskedTekst');
+const send = document.getElementById('sendKnap');
+
+const hentTal = id => {
+    const label = document.getElementById(id);
+    return label.value.trim() === '' ? null : Number(label.value);
+};
+
+const bolle = hentTal('bolle');
+const ost = hentTal('ost');
+const smoer = hentTal('smoer');
+const kaffe = hentTal('kaffe');
+const soedt = hentTal('soedt');
+
+const gyldigKarakter = tal =>
+    tal !== null &&
+    Number.isFinite(tal) &&
+    tal >= 1 &&
+    tal <= 6 &&
+    Number.isInteger(tal * 2 );
+
+if (!document.getElementById('bagerier').value) {
+    besked.textContent = 'Vælg et bageri.';
+    return;
+}
+
+if (![bolle, ost, smoer].every(gyldigKarakter)) {
+    besked.textContent = 'Udfyld bolle, ost og smør med karakterer fra 1 til 6.';
+    return;
+}
+
+if ((kaffe === null) !== (soedt === null)) {
+    besked.textContent = 'Udfyld både kaffe og sødt for at få en KIT-score'
+    return;
+}
+
+if (kaffe !== null && (!gyldigKarakter(kaffe) || !gyldigKarakter(soedt))) {
+    besked.textContent = 'Kaffe og sødt skal være mellem 1 og 6.';
+    return;
+}
+
+const prisBmo = hentTal('pris_bmo');
+const prisKit = hentTal('pris_kit');
+
+if (
+        (prisBmo !== null && (!Number.isFinite(prisBmo) || prisBmo < 0)) ||
+        (prisKit !== null && (!Number.isFinite(prisKit) || prisKit < 0))
+    ) {
+    besked.textContent = 'Priserne skal være gyldige tal.';
+    return;
+}
+
+const anmeldelse = {
+    bageri_id: document.getElementById('bagerier').value,
+    bolle: bolle,
+    ost: ost,
+    smoer: smoer,
+    kaffe: kaffe,
+    soedt: soedt,
+    oste_type: document.getElementById('oste_type').value,
+    pris_bmo: prisBmo,
+    pris_kit: prisKit,
+    kommentar: document.getElementById('kommentar').value
+};
+
+send.disabled = true;
+besked.textContent = 'Sender anmeldelse. . .';
+
+try {
+    const response = await fetch('http://localhost:3000/community/opret/anmeldelser' , {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(anmeldelse)
+    });
+
+    const resultat = await response.json();
+
+    if (!response.ok) {
+        throw new Error(resultat.fejl || 'Kunne ikke gemme anmeldelsen.');
+    }
+
+    besked.textContent = 'Anmeldelsen er gemt! BMO-score: ' + resultat.bmo_score
+        + (resultat.kit_score != null
+            ? '| KIT-score: ' + resultat.kit_score
+            : '');
+
+    form.reset();
+    opdater();
+    await hentData();
+
+    } catch (error) {
+        console.error('Fejl ved afsendelse:', error);
+        besked.textContent = error.message;
+    } finally {
+    send.disabled = false;
+    }
+});
 
 
 
