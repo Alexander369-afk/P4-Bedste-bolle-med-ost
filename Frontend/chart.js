@@ -334,3 +334,75 @@ function buttonFunction2() {
             console.error(error);
         });
 }
+
+const ctx = document.querySelector("#priorityRadar");
+const commitBtn = document.querySelector("#commitBtn");
+
+let ost = 3;
+let bolle = 3;
+let kaffe = 3;
+let smoer = 3;
+let soedt = 3;
+
+
+let klarUrl = `/specialister/bolleReviews?ost=${ost}&bolle=${bolle}&kaffe=${kaffe}&smoer=${smoer}&soedt=${soedt}`;
+
+const priorityChart = new Chart(ctx, {
+    type: "radar",
+    data: {
+        labels: ["Ost", "Bolle", "Kaffe", "Smør", "Sødt"],
+        datasets: [{
+            label: "Din BMO-prioritering",
+            data: [3, 3, 3, 3, 3],
+            backgroundColor: "rgba(196, 138, 90, 0.25)",
+            borderColor: "rgb(196, 138, 90)",
+            borderWidth: 2,
+            pointRadius: 6,
+            pointHoverRadius: 9
+
+        }]
+    },
+    // ai start
+    options: {
+        scales: {
+            r: {
+                min: 1,
+                max: 5,
+                ticks: {
+                    stepSize: 1
+                }
+            }
+        },
+        plugins: {
+            legend: {
+                display: false
+            },
+          dragData: { 
+                round: 0,
+                showTooltip: true,
+                onDragEnd: (event, datasetIndex, index, value) => {
+                        // ai slut
+                   
+                    if (index === 1) {
+                        ost = value;
+                    } else if (index === 2) {
+                        bolle = value;
+                    } else if (index === 3) {
+                        kaffe = value;
+                    } else if (index === 4) {
+                        smoer = value;
+                    } else if (index === 5) {
+                        soedt = value;
+                    }
+                    const urlinject = `?ost=${ost}&bolle=${bolle}&kaffe=${kaffe}&smoer=${smoer}&soedt=${soedt}`;
+
+            }
+        }
+    }
+    }
+            });
+
+    
+    
+        
+
