@@ -1,163 +1,147 @@
 <!doctype html>
 <html lang="da">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  
-    <link rel="stylesheet" href="style.css" />
-    <title>bollemedost</title>
-  </head>
-  <body>
-    <header class="hero-header">
-      <section class="hero">
-        <img src="../Assecories/logo/logo_2.png" alt="BMO logo" />
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Bolle med ost</title>
+</head>
+<body>
+
+<header class="hero-header">
+    <section class="hero">
+        <img src="../Assecories/logo/logo_2.png" alt="BMO logo">
+
         <div class="hero-text">
-          <h1>Bolle med ost</h1>
+            <h1>Bolle med ost</h1>
         </div>
 
         <div class="nav-Header">
-          <nav>
-            <a class="knap" href="forside.html">Forside</a>
-            <a class="knap" href="bollebasen.html">Bollebasen</a>
-            <a class="knap" href="community.html">Community</a>
-          </nav>
+            <nav>
+                <a class="knap" href="forside.html">Forside</a>
+                <a class="knap" href="bollebasen.html">Bollebasen</a>
+                <a class="knap" href="community.html">Community</a>
+            </nav>
         </div>
-      </section>
-    </header>
+    </section>
+</header>
 
-    <main>
-      <img src="Gemini_Generated_Image_gwz8h0gwz8h0gwz8.jpeg" class="billede" alt="Store"/>
-      <section class="introduktion">
+<main>
+    <img src="Gemini_Generated_Image_gwz8h0gwz8h0gwz8.jpeg" class="billede" alt="Store">
+
+    <section class="introduktion">
         <h1>Introduktion</h1>
-        <hr />
+        <hr>
         <div class="boks">
-          <h2>Velkommen til vores hjemmeside, Bolle Med Ost!</h2>
-          <p>
-            Her får du de bedste anbefalinger og bedømmelser af de bedste
-            BMO’er. Vores bedømmelser kommer både fra professionelle
-            BMO-madanmeldere og fra vores community – nemlig jer!
-            <br />
-            <br />
-            Vi har lavet hjemmesiden, så DU kan finde den bedste BMO!
-          </p>
+            <h2>Velkommen til vores hjemmeside, Bolle Med Ost!</h2>
+            <p>
+                Her får du de bedste anbefalinger og bedømmelser af de bedste
+                BMO’er. Vores bedømmelser kommer både fra professionelle
+                BMO-madanmeldere og fra vores community – nemlig jer!
+                <br><br>
+                Vi har lavet hjemmesiden, så DU kan finde den bedste BMO!
+            </p>
         </div>
-      </section>
+    </section>
 
-      <section class="information">
+    <section class="information">
         <h1>Information</h1>
-        <hr />
+        <hr>
         <div class="boks">
-          <h2>Hvad består en god BMO af?</h2>
-          <p>
-            En BMO er langt fra bare en tilfældig bolle med smør og ost.
-            Bolletypen sætter hele fundamentet, og hverken smørret eller osten
-            kan overlades til tilfældighederne. Begge dele skal være af god
-            kvalitet. Alle tre elementer spiller en afgørende rolle i jagten på
-            den perfekte BMO.
-            <br />
-            <br />
-            I sidste ende handler det dog også om personlig smag: Foretrækker du
-            en mild eller lagret ost? En luftig hvedebolle eller en grovbolle
-            med bid i?
-          </p>
-          <br />
+            <h2>Hvad består en god BMO af?</h2>
+            <p>
+                En BMO er langt fra bare en tilfældig bolle med smør og ost.
+                Bolletypen sætter hele fundamentet, og hverken smørret eller osten
+                kan overlades til tilfældighederne. Begge dele skal være af god
+                kvalitet. Alle tre elementer spiller en afgørende rolle i jagten på
+                den perfekte BMO.
+                <br><br>
+                I sidste ende handler det dog også om personlig smag: Foretrækker du
+                en mild eller lagret ost? En luftig hvedebolle eller en grovbolle
+                med bid i?
+            </p>
         </div>
 
-        <div style="max-width: 500px; margin: 0 auto">
-          <canvas id="priorityRadar"></canvas>
-          <button id="commitBtn">Find bedste BMO</button>
+        <div class="boks">
+            <h2>En god BMO-oplevelse</h2>
+            <p>
+                Selvom bollen, smørret og osten udgør kernen, er det drikkevarerne,
+                omgivelserne og stemningen, der løfter den samlede oplevelse. At
+                sidde på en stille café om formiddagen med en varm kop kaffe til sin
+                BMO skaber en helt særlig ro og nydelse, som gør hele forskellen.
+                <br><br>
+                Netop fordi hvert sted har sin egen stil og atmosfære, findes der
+                heller ikke to BMO-oplevelser, der er helt ens. Caféerne laver dem
+                hver især på deres egen måde med forskellige kombinationer af brød,
+                smør og ost – og det er præcis den forskellighed, vi gør det nemmere
+                for dig at navigere i her på siden.
+            </p>
         </div>
+    </section>
 
-        
+    <!-- Professionelle og community radar charts -->
+    <section class="radar-container">
+        <h2>Sammenlign BMO-anmeldelser</h2>
+        <hr>
 
-        
+        <div class="radar-layout">
+            <div class="radar-filtre">
+                <label for="bageriNavn">Professionelle anmeldelser</label>
+                <select id="bageriNavn">
+                    <option value="">Vælg et bageri</option>
+                </select>
+                <canvas id="bmoRadar"></canvas>
+            </div>
+
+            <div class="ai-filtre">
+                <label for="bageriNavnAI">Community-anmeldelser</label>
+                <select id="bageriNavnAI">
+                    <option value="">Vælg et bageri</option>
+                </select>
+                <canvas id="bmoRadarAI"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interaktivt radar chart -->
+    <section class="radar-container">
+        <h2>Find din bedste BMO</h2>
+        <hr>
+        <div class="priority-layout">
+            <canvas id="priorityRadar"></canvas>
+            <button id="commitBtn">Find bedste BMO</button>
+        </div>
+    </section>
+
     <div class="C-boks2">
-
         <section class="anmeldelsesSektion">
             <h1>Anmeldelser</h1>
             <h2 id="overskrift-tag">Professionelle anmeldelser</h2>
 
             <label class="switch">
-                <input type="checkbox">
+                <input type="checkbox" aria-label="Skift anmeldelsestype">
                 <span class="slider"></span>
             </label>
 
             <span id="reviewTekst">Vis bruger reviews</span>
 
-            <article class="reviews-container">
-            </article>
+            <article class="reviews-container"></article>
         </section>
-
     </div>
 
     <div class="C-boks3">
-
         <section>
             <h1 id="bageriTekst">Bageri</h1>
-
-            <div class="bageri-container">
-            </div>
+            <div class="bageri-container"></div>
         </section>
-
     </div>
 
+</main>
 
-        <br />
-        <div class="boks">
-          <h2>En god BMO-oplevelse</h2>
-          <p>
-            Selvom bollen, smørret og osten udgør kernen, er det drikkevarerne,
-            omgivelserne og stemningen, der løfter den samlede oplevelse. At
-            sidde på en stille café om formiddagen med en varm kop kaffe til sin
-            BMO skaber en helt særlig ro og nydelse, som gør hele forskellen.
-            <br />
-            <br />
-            Netop fordi hvert sted har sin egen stil og atmosfære, findes der
-            heller ikke to BMO-oplevelser, der er helt ens. Caféerne laver dem
-            hver især på deres egen måde med forskellige kombinationer af brød,
-            smør og ost – og det er præcis den forskellighed, vi gør det nemmere
-            for dig at navigere i her på siden.
-          </p>
-        </div>
-      </section>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-dragdata@latest/dist/chartjs-plugin-dragdata.min.js"></script>
+<script src="community.js"></script>
+<script src="chart.js"></script>
 
-      <section class="radar-container">
-        <h2>Radarchart</h2>
-        <hr />
-        <div class="radar-filtre">
-          <label for="bageriNavn">Vælg et Bageri</label>
-          <select id="bageriNavn">
-            <option>Vælg et Bageri</option>
-          </select>
-          <canvas id="bmoRadar"></canvas>
-        </div>
-
-        <hr />
-
-        <div class="ai-filtre">
-          <label for="bageriNavnAI"
-            >Sammenlign valgte bageriet med en anden bageri her!</label
-          >
-          <select id="bageriNavnAI">
-            <option>Vælg et Bageri</option>
-          </select>
-          <canvas id="bmoRadarAI"></canvas>
-        </div>
-
-        <hr />
-
-        <div class="chart-container">
-          <canvas id="chart3"></canvas>
-        </div>
-      </section>
-
-
-    </main>
-     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-dragdata@latest/dist/chartjs-plugin-dragdata.min.js"></script>
-
-    
-    <script src="community.js"></script>
-    <script src="chart.js"></script>
-  </body>
+</body>
 </html>

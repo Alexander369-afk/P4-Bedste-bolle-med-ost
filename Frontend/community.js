@@ -145,12 +145,14 @@ const overskrift = document.getElementById("overskrift-tag");
         }
     }
 
-//Hvad der sker, når man trykker på knappen/slår til og fra.
+// Hvad der sker, når man trykker på knappen/slår til og fra.
+// Vi kontrollerer først, om knappen eksisterer på siden.
+if (brugerReviewsKnap) {
     brugerReviewsKnap.addEventListener('change', function() {
         brugerReviewsKnap.textContent = "Vis bruger reviews";
-        visReviews()
+        visReviews();
     });
-
+}
     function opdaterSorteredeReviews(nyeReviews) {
     professionelleReviews = nyeReviews;
     brugerReviewsKnap.checked = false;
