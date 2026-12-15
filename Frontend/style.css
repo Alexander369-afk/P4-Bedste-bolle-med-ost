@@ -50,7 +50,7 @@ canvas {
 
 .hero-header img {
     width: 20rem;
-    height:20½rem;
+    height:20rem;
 }
 
 .bmo-logo {
@@ -340,6 +340,42 @@ input:checked + .slider:before {
     font-size: 1rem;
 }
 
+#commitBtn{
+    flex: 1;
+    max-width:180px;
+    min-height: 48px;
+    padding: 0.5rem 1.5rem;
+    background-color: #FFF8F0;
+    color: #85460f;
+    border: 2px solid #845024;
+    border-radius: 0.8rem;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+#commitBtn:hover{
+    background-color: rgba(167, 107, 61, 0.42);
+    transform: translateY(-2px);
+}
+
+#sendKnap{
+    flex: 1;
+    max-width:180px;
+    min-height: 48px;
+    padding: 0.5rem 1.5rem;
+    background-color: #FFF8F0;
+    color: #85460f;
+    border: 2px solid #845024;
+    border-radius: 0.8rem;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+#sendKnap:hover{
+    background-color: rgba(167, 107, 61, 0.42);
+    transform: translateY(-2px);
+}
+
 .tabs {
     display: flex;
     justify-content: center;
@@ -361,7 +397,7 @@ input:checked + .slider:before {
 }
 
 .tab:hover {
-    background-color: #A76B3D;
+    background-color: rgba(167, 107, 61, 0.42);
     transform: translateY(-2px);
 }
 

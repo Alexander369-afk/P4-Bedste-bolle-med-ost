@@ -156,7 +156,7 @@ if (brugerReviewsKnap) {
     visReviews();
 }
 
-//Fetcher data fra backend serveren (hentData)
+//Fetcher data fra backend serveren
     async function hentData() {
 
         const responseProfessionelle = await fetch("http://localhost:3000/specialister/bolleReviews");

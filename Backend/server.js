@@ -58,7 +58,7 @@ const gyldigKarakter = k => Number.isFinite(k) &&
 
 
 
-
+//Specialist anmeldelse (egerne af hjemmesidens anmeleldser)
 app.get('/specialister/bolleReviews', (req, res) => {
 
     const ostInput = tailoredSorting(Number(req.query.ost ?? 3))
@@ -109,33 +109,6 @@ app.get('/specialister/bolleReviews', (req, res) => {
 });
 
 
-app.get('/specialister/bageri', (req, res) => {
-        connection.query(
-    "SELECT bageri_navn, bageri_id, bageri_by FROM Bageri ORDER BY bageri_navn",
-
-            (error, results) => {
-                if (error) {
-                    console.error(error);
-                    return res.status(500).send(error.message);
-                }
-                res.json(results);
-            });
-    });
-
-
-    app.get('/specialister/anmelder', (req, res) => {
-
-
-        connection.query("SELECT * FROM Anmelder", (error, results) => {
-            if (error) {
-                console.error(error);
-                return res.status(500).send(error.message);
-            }
-
-            res.json(results);
-        });
-    });
-
     app.get('/anmeldelser/tabel', (req, res) => {
         const type = req.query.type === 'kit' ? 'kit' : 'bmo';
 
@@ -160,7 +133,7 @@ app.get('/specialister/bageri', (req, res) => {
         });
     });
 
-
+//Endpoint til oprettelse af bruger anmeldelse
     app.post('/community/opret/anmeldelser', (req, res) => {
         const b = req.body;
 
@@ -268,72 +241,7 @@ app.get('/specialister/bageri', (req, res) => {
         });
 
 
-        app.get('/community/anmelder/', (req, res) => {
-            connection.query('SELECT * FROM aicommunity_anmelder', (error, results) => {
-                if (error) {
-                    console.error(error);
-                    return res.status(500).send(error.message);
-                }
-                res.send(results)
-            });
-        });
-
-
-        app.get('/community/anmeldere/info', (req, res) => {
-            const sql =
-                `SELECT a.*, c.aicommunity_anmelder_id, b.bageri_navn, b.bageri_by
-                 FROM aicommunity_anmeldelser AS a
-                          JOIN aicommunity_anmelder AS c
-                               ON a.aicommunity_anmelder_aicommunity_anmelder_id = c.aicommunity_anmelder_id
-                JOIN Bageri AS b 
-                    ON a.Bageri_bageri_id = b.bageri_id
-                ORDER BY a.aicommunity_anmeldelser_id DESC`;
-
-                connection.query(sql, (error, results) => {
-                    if (error) {
-                        console.error(error);
-                        return res.status(500).send(error.message);
-                    }
-                    res.send(results)
-                });
-        });
-
-        app.get('/anmelder/professionel/reviews/', (req, res) => {
-            const sql =
-                `Select
-                 where is_newest
-                 order by is_newest asc`;
-
-                connection.query(sql, (error, results) => {
-                    if (error) {
-                        console.error(error);
-                        return res.status(500).json({ fejl: error.message});
-                    }
-                    res.send(results)
-                });
-        });
-
-
-//API endpoints til radar chart (Peter):
-        app.get("/bagerier", (req, res) => {
-
-            connection.query(`select bageri_id, bageri_navn
-                              from bageri
-                              order by bageri_navn
-                                  ASC`,
-
-                (error, result) => {
-
-                    if (error !== null)
-                        res.status(500).send(error)
-
-                    else
-                        res.send(result)
-
-                });
-        });
-
-
+//API endpoints til radar chart
         app.get('/bagerierDropdown', (req, res) => {
 
             const bageriID = req.query.bageri_id;
@@ -359,7 +267,6 @@ app.get('/specialister/bageri', (req, res) => {
 
 
         app.get('/bagerierCommunity', (req, res) => {
-
             connection.query(`
                         SELECT distinct bageri_navn, bageri_id
                         FROM bageri
@@ -379,23 +286,16 @@ app.get('/specialister/bageri', (req, res) => {
                     }
                 });
         });
-// Endpoint til at finde alle bagerier fra A-Å.
-        app.get("/bagerier", (req, res) => {
 
-            // Vi sender vores SQL-query til databasen og udspørger efter id og navn.
+        app.get("/bagerier", (req, res) => {
             connection.query(`select bageri_id, bageri_navn
                               from bageri
                               order by bageri_navn
-                                  ASC`,
+                                  ASC`, (error, result) => {
 
-                // Vores callback udføres, når vi modtager svar fra databasen.
-                (error, result) => {
-
-                    // Hvis error ikke er null, er der opstået en fejl.
                     if (error !== null)
                         res.status(500).send(error)
 
-                    // Hvis der ikke er en fejl, sender vi vores data til frontenden.
                     else
                         res.send(result)
 
@@ -403,98 +303,38 @@ app.get('/specialister/bageri', (req, res) => {
         });
 
 
-// Endpoint til at finde ratings for det valgte bageri.
-        app.get('/bagerierDropdown', (req, res) => {
-
-            // Vi gemmer det bageri-ID, som vi modtager fra frontenden.
-            const bageriID = req.query.bageri_id;
-
-            // Vi udspørger databasen efter ratings ud fra et bageri-ID.
-            connection.query(`
-                        SELECT bolle, ost, smoer, kaffe, soedt
-                        FROM Anmeldelser
-                        WHERE Bageri_bageri_id = ?
-                `,
-
-                // Vi indsætter vores bageri-ID i vores placeholder (?).
-                // Det gør, at vi kan genbruge samme query til alle bagerier.
-                [bageriID],
-
-                // Vi modtager svaret fra databasen.
-                (error, result) => {
-
-                    // Hvis der forekommer en fejl, logger vi den og sender en fejlbesked.
-                    if (error) {
-                        console.log(error);
-                        res.status(500).send("Database error");
-                    } else {
-
-                        // Hvis der ikke er en fejl, sender vi vores data til frontenden.
-                        res.send(result);
-                    }
-                });
-        });
-
-// Vi har kopieret vores ovenstående funktion og genbrugt det meste. Vi har udelukkende
-// tilføjet et nyt endpoint og rettet vores sql query.
         app.get('/bagerierDropdownCommunity', (req, res) => {
-
-            // Vi gemmer det bageri-ID, som vi modtager fra frontenden.
             const bageriID = req.query.bageri_id;
-
-            // Vi udspørger databasen efter ratings ud fra et bageri-ID.
             connection.query(`
                         SELECT bolle, ost, smoer, kaffe, soedt
                         FROM aicommunity_anmeldelser
                         WHERE Bageri_bageri_id = ?
                 `,
-
-                // Vi indsætter vores bageri-ID i vores placeholder (?).
-                // Det gør, at vi kan genbruge samme query til alle bagerier.
                 [bageriID],
-
-                // Vi modtager svaret fra databasen.
                 (error, result) => {
 
-                    // Hvis der forekommer en fejl, logger vi den og sender en fejlbesked.
                     if (error) {
                         console.log(error);
                         res.status(500).send("Database error");
                     } else {
-
-                        // Hvis der ikke er en fejl, sender vi vores data til frontenden.
                         res.send(result);
                     }
                 });
         });
 
-// Vi har kopieret vores ovenstående funktion og genbrugt det meste. Vi har udelukkende
-// tilføjet et nyt endpoint og rettet vores sql query.
         app.get('/bagerierCommunity', (req, res) => {
-
-            // Vi gemmer det bageri-ID, som vi modtager fra frontenden.
-            // Vi udspørger databasen efter ratings ud fra et bageri-ID.
             connection.query(`
                         SELECT distinct bageri_navn, bageri_id
                         FROM bageri
                                  INNER JOIN aicommunity_anmeldelser
                                             ON bageri.bageri_id = aicommunity_anmeldelser.Bageri_bageri_id
                         ORDER by bageri_navn
-                `,
+                `, (error, result) => {
 
-                // Vi indsætter vores bageri-ID i vores placeholder (?).
-                // Det gør, at vi kan genbruge samme query til alle bagerier.
-
-                // Vi modtager svaret fra databasen.
-                (error, result) => {
-
-                    // Hvis der forekommer en fejl, logger vi den og sender en fejlbesked.
                     if (error) {
                         console.log(error);
                         res.status(500).send("Database error");
                     } else {
-
-                        // Hvis der ikke er en fejl, sender vi vores data til frontenden.
                         res.send(result);
                     }
                 });
@@ -504,15 +344,3 @@ app.get('/specialister/bageri', (req, res) => {
         app.listen(port, () => {
             console.log(`Example app listening on port ${port}`);
         });
-
-
-
-    /*    const sql = `SELECT a.*, b.bageri_navn, b.bageri_by,
-                        ((a.ost * ? + a.bolle * ? + a.kaffe * ? + a.smoer * ? + a.soedt * ?) / ?) AS tailoredScore
-                 FROM Anmeldelser a
-                          JOIN Bageri AS b
-                               ON a.Bageri_bageri_id = b.bageri_id
-                 ORDER BY (a.bmo_score * 2 + tailoredScore) DESC
-    `;
-
-    */
