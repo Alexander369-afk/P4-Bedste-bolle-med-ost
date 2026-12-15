@@ -92,7 +92,7 @@ app.get('/specialister/bolleReviews', (req, res) => {
         ON a.Anmelder_Anmelder_id = anm.anmelder_id
     JOIN Bageri AS b
         ON a.Bageri_bageri_id = b.bageri_id
-    ORDER BY (a.bmo_score * 2 + tailoredScore * 99) DESC
+    ORDER BY (a.bmo_score + tailoredScore * 2 ) DESC
 `;
                 
 
