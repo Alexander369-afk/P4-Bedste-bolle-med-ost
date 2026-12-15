@@ -151,10 +151,16 @@ const overskrift = document.getElementById("overskrift-tag");
         visReviews()
     });
 
+    function opdaterSorteredeReviews(nyeReviews) {
+    professionelleReviews = nyeReviews;
+    brugerReviewsKnap.checked = false;
+    visReviews();
+}
+
 //Fetcher data fra backend serveren (hentData)
     async function hentData() {
         //Rådata fra serveren omdannes til JavaScript-arrays og gemmes i variablerne fra de tomme arrays.
-        const responseProfessionelle = await fetch("http://localhost:3000/anmelder/professionel/reviews");
+        const responseProfessionelle = await fetch("http://localhost:3000/specialister/bolleReviews");
         professionelleReviews = await responseProfessionelle.json();
         console.log("Professionelle:", professionelleReviews[0]);
 
@@ -210,6 +216,15 @@ let bageriAIoversigt = [];
         // Vi finder vores dropdown-menu i HTML.
         const bageriDropdown = document.getElementById("bagerier");
 
+if (bageriDropdown) {
+    bageriOversigt.forEach(bageri => {
+        const option = document.createElement("option");
+        option.textContent = bageri.bageri_navn;
+        option.value = bageri.bageri_id;
+        bageriDropdown.appendChild(option);
+    });
+}
+
 // Vi gennemgår alle bagerier fra vores database.
         bageriOversigt.forEach(bageri => {
 
@@ -233,9 +248,10 @@ let bageriAIoversigt = [];
 
     }
 hentBageriData();
+const anmeldelseForm = document.getElementById("anmeldelseForm");
 
+if (anmeldelseForm) {
 
-//bollebasen
     const labels = {
         bolle: document.getElementById('bolle'),
         ost: document.getElementById('ost'),
@@ -489,7 +505,7 @@ try {
     }
 });
 
-
+}
 
 
 

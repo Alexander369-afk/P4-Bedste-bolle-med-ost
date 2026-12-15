@@ -399,10 +399,12 @@ const priorityChart = new Chart(ctx, {
     }
             });
     commitBtn.addEventListener("click", async () => {
-    const response = await fetch(`/specialister/bolleReviews?ost=${ost}&bolle=${bolle}&kaffe=${kaffe}&smoer=${smoer}&soedt=${soedt}`);
+    const response = await fetch(`http://localhost:3000/specialister/bolleReviews?ost=${ost}&bolle=${bolle}&kaffe=${kaffe}&smoer=${smoer}&soedt=${soedt}`);
     const results = await response.json();
-    console.log(results)
+    console.log(results);
+    opdaterSorteredeReviews(results);
 });
+
     
 
 

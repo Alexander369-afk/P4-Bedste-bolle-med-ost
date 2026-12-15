@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+  
     <link rel="stylesheet" href="style.css" />
     <title>bollemedost</title>
   </head>
@@ -67,10 +67,39 @@
           <button id="commitBtn">Find bedste BMO</button>
         </div>
 
-        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-dragdata@latest/dist/chartjs-plugin-dragdata.min.js"></script>
+        
 
-        <script src="radar.js"></script>
+        
+    <div class="C-boks2">
+
+        <section class="anmeldelsesSektion">
+            <h1>Anmeldelser</h1>
+            <h2 id="overskrift-tag">Professionelle anmeldelser</h2>
+
+            <label class="switch">
+                <input type="checkbox">
+                <span class="slider"></span>
+            </label>
+
+            <span id="reviewTekst">Vis bruger reviews</span>
+
+            <article class="reviews-container">
+            </article>
+        </section>
+
+    </div>
+
+    <div class="C-boks3">
+
+        <section>
+            <h1 id="bageriTekst">Bageri</h1>
+
+            <div class="bageri-container">
+            </div>
+        </section>
+
+    </div>
+
 
         <br />
         <div class="boks">
@@ -121,7 +150,13 @@
         </div>
       </section>
 
-      <script src="chart.js"></script>
+
     </main>
+     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-dragdata@latest/dist/chartjs-plugin-dragdata.min.js"></script>
+
+    
+    <script src="community.js"></script>
+    <script src="chart.js"></script>
   </body>
 </html>

@@ -55,6 +55,10 @@ const gyldigKarakter = k => Number.isFinite(k) &&
     Number.isInteger(k * 2);
 
 
+
+
+
+
 app.get('/specialister/bolleReviews', (req, res) => {
 
     const ostInput = tailoredSorting(Number(req.query.ost ?? 3))
@@ -65,13 +69,32 @@ app.get('/specialister/bolleReviews', (req, res) => {
 
     const tailoredTotal = ostInput + bolleInput + kaffeInput + smoerInput + soedtInput;
 
-    const sql = `SELECT a.*, b.bageri_navn, b.bageri_by,
-                        ((a.ost * ? + a.bolle * ? + a.kaffe * ? + a.smoer * ? + a.soedt * ?) / ?) AS tailoredScore
-                 FROM Anmeldelser a
-                          JOIN Bageri AS b
-                               ON a.Bageri_bageri_id = b.bageri_id
-                 ORDER BY (a.bmo_score * 2 + tailoredScore) DESC
-    `;
+   
+    const sql = `
+    SELECT
+        anm.anmelder_navn,
+        b.bageri_navn,
+        b.bageri_by,
+        a.pris_bmo,
+        a.oste_type,
+        a.bmo_score,
+        a.kit_score,
+        a.smoer,
+        a.bolle,
+        a.ost,
+        a.kaffe,
+        a.soedt,
+        a.besoegsdato,
+        link,
+        ((a.ost * ? + a.bolle * ? + a.kaffe * ? + a.smoer * ? + a.soedt * ?) / ?) AS tailoredScore
+    FROM Anmeldelser AS a
+    JOIN Anmelder AS anm
+        ON a.Anmelder_Anmelder_id = anm.anmelder_id
+    JOIN Bageri AS b
+        ON a.Bageri_bageri_id = b.bageri_id
+    ORDER BY (a.bmo_score * 2 + tailoredScore * 99) DESC
+`;
+                
 
     const inputValues = [ostInput, bolleInput, kaffeInput, smoerInput, soedtInput, tailoredTotal]
 
@@ -277,27 +300,7 @@ app.get('/specialister/bageri', (req, res) => {
 
         app.get('/anmelder/professionel/reviews/', (req, res) => {
             const sql =
-                `Select anmelder_navn,
-                        bageri_navn,
-                        bageri_by,
-                        pris_bmo,
-                        oste_type,
-                        bmo_score,
-                        kit_score,
-                        smoer,
-                        bolle,
-                        ost,
-                        kaffe,
-                        soedt,
-                        pris_kit,
-                        besoegsdato,
-                        is_newest,
-                        link
-                 From anmeldelser
-                          JOIN anmelder
-                               ON anmeldelser.Anmelder_Anmelder_id = anmelder.anmelder_id
-                          Join bageri
-                               ON anmeldelser.Bageri_bageri_id = bageri.bageri_id
+                `Select
                  where is_newest
                  order by is_newest asc`;
 
@@ -501,3 +504,15 @@ app.get('/specialister/bageri', (req, res) => {
         app.listen(port, () => {
             console.log(`Example app listening on port ${port}`);
         });
+
+
+
+    /*    const sql = `SELECT a.*, b.bageri_navn, b.bageri_by,
+                        ((a.ost * ? + a.bolle * ? + a.kaffe * ? + a.smoer * ? + a.soedt * ?) / ?) AS tailoredScore
+                 FROM Anmeldelser a
+                          JOIN Bageri AS b
+                               ON a.Bageri_bageri_id = b.bageri_id
+                 ORDER BY (a.bmo_score * 2 + tailoredScore) DESC
+    `;
+
+    */
