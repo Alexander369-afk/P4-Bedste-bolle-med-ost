@@ -1,11 +1,6 @@
-// ==================================================
-// HENTNING AF BAGERIER
-// ==================================================
-
 const valgAfBageri = document.querySelector("#bageriNavn");
 const valgAfBageri2 = document.querySelector("#bageriNavnAI");
 
-// Henter bagerier og udfylder den valgte dropdown.
 async function hentBagerier(endpoint, dropdown) {
     try {
         const response = await fetch(
@@ -32,11 +27,8 @@ async function hentBagerier(endpoint, dropdown) {
     }
 }
 
-// ==================================================
-// OPRETTELSE AF RADAR CHARTS
-// ==================================================
 
-// Funktion til at oprette vores to oprindelige charts.
+// Funktion til at oprette vores charts.
 function opretRadar(canvas, titel, farve) {
     return new Chart(canvas, {
         type: "radar",
@@ -57,7 +49,6 @@ function opretRadar(canvas, titel, farve) {
             responsive: true,
             maintainAspectRatio: false,
 
-            // Brugeren må ikke ændre anmeldelsernes ratings.
             plugins: {
                 dragData: false
             },
@@ -90,13 +81,8 @@ const bmoChart2 = opretRadar(
     "lightgrey"
 );
 
-// ==================================================
-// OPDATERING AF RADAR CHARTS
-// ==================================================
-
 async function hentRatings(endpoint, bageriId, chart) {
 
-    // Nulstiller chartet, hvis intet bageri er valgt.
     chart.data.datasets[0].data = [
         null, null, null, null, null
     ];
@@ -108,7 +94,7 @@ async function hentRatings(endpoint, bageriId, chart) {
     }
 
     try {
-        // Parameteren skal matche req.query i server.js.
+
         const response = await fetch(
             `http://localhost:3000/${endpoint}?bageri_id=${bageriId}`
         );
@@ -125,7 +111,6 @@ async function hentRatings(endpoint, bageriId, chart) {
 
         const anmeldelse = anmeldelser[0];
 
-        // Manglende ratings bevares som null.
         const kategorier = [
             "bolle", "smoer", "ost", "kaffe", "soedt"
         ];
@@ -144,7 +129,6 @@ async function hentRatings(endpoint, bageriId, chart) {
     }
 }
 
-// Opdaterer det professionelle chart.
 valgAfBageri.addEventListener("change", () => {
     hentRatings(
         "bagerierDropdown",
@@ -153,7 +137,6 @@ valgAfBageri.addEventListener("change", () => {
     );
 });
 
-// Opdaterer community-chartet.
 valgAfBageri2.addEventListener("change", () => {
     hentRatings(
         "bagerierDropdownCommunity",
@@ -162,13 +145,8 @@ valgAfBageri2.addEventListener("change", () => {
     );
 });
 
-// Udfylder begge dropdown-menuer.
 hentBagerier("bagerier", valgAfBageri);
 hentBagerier("bagerierCommunity", valgAfBageri2);
-
-// ==================================================
-// INTERAKTIVT RADAR CHART
-// ==================================================
 
 const priorityRadar = document.querySelector("#priorityRadar");
 const commitBtn = document.querySelector("#commitBtn");
@@ -222,7 +200,6 @@ if (priorityRadar && commitBtn) {
         // AI slut
     });
 
-    // Henter anmeldelser ud fra brugerens prioriteringer.
     commitBtn.addEventListener("click", async () => {
 
         const [ost, bolle, kaffe, smoer, soedt] =
@@ -239,7 +216,6 @@ if (priorityRadar && commitBtn) {
 
             const results = await response.json();
 
-            // Opdaterer anmeldelsernes rækkefølge.
             opdaterSorteredeReviews(results);
 
         } catch (error) {
