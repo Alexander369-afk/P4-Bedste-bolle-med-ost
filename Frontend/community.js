@@ -40,7 +40,7 @@
            const ostType = document.createElement("p");
            ostType.textContent = "Oste type: " + review.oste_type;
 
-           if(review.oste_type !== undefined && review.ost !== "Ukendt"){
+           if(review.oste_type !== undefined && review.oste_type !== "Ukendt"){
                divBoks.appendChild(ostType);
            }
 
@@ -131,13 +131,16 @@
 
 //Definére funktionen, der vælger visning af professionelle og bruger reviews, plus teksten til(visReviews)
 const reviewTekst = document.getElementById('reviewTekst');
-function visReviews() {
+const overskrift = document.getElementById("overskrift-tag");
+    function visReviews() {
         if (brugerReviewsKnap.checked){
-            reviewTekst.textContent = "Vis professionelle reviews"
+            reviewTekst.textContent = "Vis professionelle anmeldelser";
+            overskrift.textContent = "Bruger anmeldelser";
             RenderData(brugerReviews);
         }
         else{
-            reviewTekst.textContent = "Vis bruger reviews";
+            reviewTekst.textContent = "Vis bruger anmeldelser";
+            overskrift.textContent = "Professionelle anmeldelser";
             RenderData(professionelleReviews);
         }
     }
@@ -151,7 +154,7 @@ function visReviews() {
 //Fetcher data fra backend serveren (hentData)
     async function hentData() {
         //Rådata fra serveren omdannes til JavaScript-arrays og gemmes i variablerne fra de tomme arrays.
-        const responseProfessionelle = await fetch("http://localhost:3000/anmelder/professionel/reviews/");
+        const responseProfessionelle = await fetch("http://localhost:3000/anmelder/professionel/reviews");
         professionelleReviews = await responseProfessionelle.json();
         console.log("Professionelle:", professionelleReviews[0]);
 
