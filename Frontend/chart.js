@@ -345,8 +345,6 @@ let smoer = 3;
 let soedt = 3;
 
 
-let klarUrl = `/specialister/bolleReviews?ost=${ost}&bolle=${bolle}&kaffe=${kaffe}&smoer=${smoer}&soedt=${soedt}`;
-
 const priorityChart = new Chart(ctx, {
     type: "radar",
     data: {
@@ -383,26 +381,28 @@ const priorityChart = new Chart(ctx, {
                 onDragEnd: (event, datasetIndex, index, value) => {
                         // ai slut
                    
-                    if (index === 1) {
+                    if (index === 0) {
                         ost = value;
-                    } else if (index === 2) {
+                    } else if (index === 1) {
                         bolle = value;
-                    } else if (index === 3) {
+                    } else if (index === 2) {
                         kaffe = value;
-                    } else if (index === 4) {
+                    } else if (index === 3) {
                         smoer = value;
-                    } else if (index === 5) {
+                    } else if (index === 4) {
                         soedt = value;
                     }
-                    const urlinject = `?ost=${ost}&bolle=${bolle}&kaffe=${kaffe}&smoer=${smoer}&soedt=${soedt}`;
-
+                
             }
         }
     }
     }
             });
+    commitBtn.addEventListener("click", async () => {
+    const response = await fetch(`/specialister/bolleReviews?ost=${ost}&bolle=${bolle}&kaffe=${kaffe}&smoer=${smoer}&soedt=${soedt}`);
+    const results = await response.json();
+    console.log(results)
+});
+    
 
-    
-    
-        
 
